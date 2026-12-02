@@ -151,6 +151,13 @@ the wording, get the OK, push, and confirm the change is live on arbolinea.com.
   aids added 2026-11-16. Their HTML sources and shared `style.css` are in
   ~/Documents/Resume/job-aids-2026-11-16/ ; regenerate with headless Chrome and
   `--no-pdf-header-footer`, and check each stays one page.
+- `samples/reporting-pipeline-one-page.pdf` ("Training Reports That Update Themselves") is a one-page
+  process sample added 2026-12-01, carded in `#process`: a Cornerstone custom report, a daily email, a
+  Power Automate flow to SharePoint, and a daily Power BI refresh. Source:
+  ~/Documents/Resume/Clay_Elmore_Reporting_Pipeline_One_Page.html (same design as
+  Clay_Elmore_DMAIC_One_Page.html). The dashboard picture is drawn from made-up data
+  (~/Documents/Resume/SAMPLE_Certification_and_Curriculum_Completions.csv) and says so. Never name the
+  employer, and never publish the real report file or its data.
 - `samples/format-chooser-6w2h/` (Format Chooser) and `samples/training-priority-8d5n/` (Training
   Priority Tool) are interactive tools added 2026-11-16, carded in `#tools` (their job aids stay in `#process`).
   Logic lives in each folder's `logic.js` (plus `data.js` for the chooser); tests live outside the
