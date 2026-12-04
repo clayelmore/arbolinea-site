@@ -3,23 +3,23 @@
 // Setup steps and their sources: .../setup-ledger.md. The data test keeps this file and the ledgers in step.
 window.WORDS = {
   groups: [
-    { id: "ai", name: "Words AI reaches for", intro: "These words show up far more often since AI writing tools arrived.", refs: ["wiki", "kobak"] },
+    { id: "ai", name: "Words AI reaches for", intro: "AI writing tools reach for these words much more than people do.", refs: ["wiki", "kobak"] },
     { id: "office", name: "Office words", intro: "Plain language guidelines suggest a simpler word for each of these.", refs: ["plain"] }
   ],
   words: [
     { id: "delve", group: "ai", word: "delve", phrase: "delve into", sentence: "Let's delve into the survey results before Friday.", choices: ["dig into", "look at", "go through"], sources: ["wiki", "kobak"] },
-    { id: "underscore", group: "ai", word: "underscore", phrase: "underscores", sentence: "The delay underscores the need for a backup supplier.", choices: ["shows", "makes clear", "is a reminder of"], sources: ["wiki", "kobak"] },
+    { id: "underscore", group: "ai", word: "underscore", phrase: "underscores", sentence: "The delay underscores the need for a backup supplier.", choices: ["shows", "points to", "is a reminder of"], sources: ["wiki", "kobak"] },
     { id: "showcase", group: "ai", word: "showcase", phrase: "showcase", sentence: "The demo will showcase the new reporting screen.", choices: ["show", "walk through", "show off"], sources: ["wiki", "kobak"] },
-    { id: "foster", group: "ai", word: "foster", phrase: "foster", sentence: "We want to foster better teamwork between the two offices.", choices: ["build", "help", "encourage"], sources: ["wiki", "kobak"] },
+    { id: "foster", group: "ai", word: "foster", phrase: "foster", sentence: "We want to foster better teamwork between the two offices.", choices: ["build", "encourage", "grow"], sources: ["wiki", "kobak"] },
     { id: "leverage", group: "ai", word: "leverage", phrase: "leverage", sentence: "We can leverage last year's training videos.", choices: ["use", "reuse", "build on"], sources: ["wiki", "kobak"] },
-    { id: "intricate", group: "ai", word: "intricate", phrase: "intricate", sentence: "The approval process is more intricate than it looks.", choices: ["complicated", "involved", "tricky"], sources: ["wiki", "kobak"] },
+    { id: "intricate", group: "ai", word: "intricate", phrase: "intricate", sentence: "The approval process is more intricate than it looks.", choices: ["complicated", "involved", "confusing"], sources: ["wiki", "kobak"] },
     { id: "pivotal", group: "ai", word: "pivotal", phrase: "pivotal to", sentence: "Your feedback was pivotal to the redesign.", choices: ["key to", "central to", "a big part of"], sources: ["wiki", "kobak"] },
-    { id: "testament", group: "ai", word: "testament", phrase: "is a testament to", sentence: "The launch is a testament to the team's hard work.", choices: ["shows", "proves", "is the result of"], sources: ["wiki"] },
+    { id: "testament", group: "ai", word: "testament", phrase: "is a testament to", sentence: "The launch is a testament to the team's hard work.", choices: ["shows", "reflects", "is the result of"], sources: ["wiki"] },
     { id: "tapestry", group: "ai", word: "tapestry", phrase: "a rich tapestry of", sentence: "The city is a rich tapestry of cultures.", choices: ["a mix of", "home to many", "full of different"], sources: ["wiki"] },
     { id: "landscape", group: "ai", word: "landscape", phrase: "landscape", sentence: "The hiring landscape has changed since last year.", choices: ["market", "picture", "scene"], sources: ["wiki", "kobak"] },
     { id: "realm", group: "ai", word: "realm", phrase: "In the realm of", sentence: "In the realm of customer support, speed matters most.", choices: ["In", "When it comes to", "For"], sources: ["kobak"] },
     { id: "crucial", group: "ai", word: "crucial", phrase: "It is crucial that we", sentence: "It is crucial that we finish testing first.", choices: ["We have to", "We need to", "It's important that we"], sources: ["wiki", "kobak"] },
-    { id: "enhance", group: "ai", word: "enhance", phrase: "enhance", sentence: "The update will enhance the search page.", choices: ["improve", "upgrade", "make better"], sources: ["wiki", "kobak"] },
+    { id: "enhance", group: "ai", word: "enhance", phrase: "enhance", sentence: "The update will enhance the search page.", choices: ["improve", "upgrade", "clean up"], sources: ["wiki", "kobak"] },
     { id: "robust", group: "ai", word: "robust", phrase: "robust", sentence: "We need a robust plan for the move.", choices: ["solid", "strong", "detailed"], sources: ["wiki"] },
     { id: "seamless", group: "ai", word: "seamless", phrase: "seamless", sentence: "The switch should be seamless for customers.", choices: ["smooth", "easy", "painless"], sources: ["kobak"] },
     { id: "comprehensive", group: "ai", word: "comprehensive", phrase: "comprehensive", sentence: "Here is a comprehensive overview of the plan.", choices: ["full", "complete", "detailed"], sources: ["kobak"] },
@@ -39,7 +39,7 @@ window.WORDS = {
   ],
   tools: [
     { id: "claude", name: "Claude", ways: [
-      { title: "The quick way, for every chat", steps: [
+      { title: "The quick way, one setting", steps: [
         { text: "Click your initials in the lower left corner, then select Settings.", refs: ["claude-prefs"] },
         { text: "Select Your Claude. In the older layout, select Account.", refs: ["claude-prefs"] },
         { text: "Under Instructions, paste your words. They apply to all your chats.", refs: ["claude-prefs"] }
@@ -51,7 +51,7 @@ window.WORDS = {
       ] }
     ] },
     { id: "chatgpt", name: "ChatGPT", ways: [
-      { title: "The quick way, for every chat", steps: [
+      { title: "The quick way, one setting", steps: [
         { text: "Open Settings, then Personalization. In the phone app, choose Customize ChatGPT.", refs: ["chatgpt-ci"] },
         { text: "Make sure Enable customization is on.", refs: ["chatgpt-ci"] },
         { text: "Paste your words into the Custom Instructions field. On the Free and Go plans, the limit is 1,500 characters.", refs: ["chatgpt-ci"] }
@@ -63,7 +63,7 @@ window.WORDS = {
       ] }
     ] },
     { id: "copilot", name: "Copilot", ways: [
-      { title: "The quick way, for every chat", steps: [
+      { title: "The quick way, one setting", steps: [
         { text: "In Copilot Chat, select Settings and more at the top right, then Chat settings.", refs: ["copilot-ci"] },
         { text: "Select Personalization. On the Custom instructions tile, select Edit instructions.", refs: ["copilot-ci"] },
         { text: "Paste your words, then select Save instructions.", refs: ["copilot-ci"] }
@@ -96,7 +96,7 @@ window.WORDS = {
     lastReview: "Last reviewed {day}.",
     backupNote: "Your saved words could not be read, so this page started fresh. A copy of the old data is kept in this browser.",
     progress: "Word {n} of {total}",
-    legend: "Instead of \"{phrase},\" I would say:",
+    legend: "Instead of “{phrase},” I would say:",
     somethingElse: "Something else",
     ownLabel: "The word or phrase I would use",
     keep: "Keep \"{phrase}\"",

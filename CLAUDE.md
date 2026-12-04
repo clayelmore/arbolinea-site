@@ -243,7 +243,7 @@ the wording, get the OK, push, and confirm the change is live on arbolinea.com.
   streak, and badges. It keeps everything in the visitor's browser (localStorage) and must never send
   anything anywhere. Its tests are `node --test .ultron/copilot-course/friday-tests/`.
   AI-writing tells are a standing check on the course text:
-  `node .ultron/copilot-course/check-tells.mjs .ultron/copilot-course/tells-allow.txt <content.js> <friday-data.js>`
+  `node .ultron/copilot-course/check-tells.mjs .ultron/copilot-course/tells-allow.txt <content.js> <friday-data.js> <words-data.js>`
   must print `TELLS OK`; deliberate bad examples are allowed by path in `tells-allow.txt`.
   Every image in `img/` is a real capture (Copilot Chat on the web, or Copilot in desktop Word, Excel,
   and PowerPoint) listed in `.ultron/copilot-course/captures.md` with its sha256 and what was cropped;

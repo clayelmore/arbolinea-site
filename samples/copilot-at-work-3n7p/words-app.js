@@ -84,7 +84,10 @@ function wordCard(i) {
   const pick = state.picks[w.id];
   const group = GROUP[w.group];
   const name = `pick-${w.id}`;
-  const keepNote = h('p', { class: 'keep-note', hidden: !(pick && pick.choice === 'keep' && w.group === 'ai') }, T.keepNote);
+  // The keep note sits in a live region that is always on the card, and the note is added to it
+  // when Keep is picked, so screen readers announce it when it appears.
+  const showKeep = (p) => Boolean(p && p.choice === 'keep' && w.group === 'ai');
+  const keepNote = h('div', { 'aria-live': 'polite' }, showKeep(pick) ? h('p', { class: 'keep-note' }, T.keepNote) : null);
   const nextBtn = h('button', { type: 'button', class: 'btn', onclick: () => go(i === LAST ? 'sound' : i + 1) }, pick ? T.next : T.skip);
   const clearBtn = h('button', { type: 'button', class: 'link-btn', hidden: !pick, onclick: () => {
     update(null);
@@ -106,7 +109,9 @@ function wordCard(i) {
     state = L.setPick(state, w, choice, own, new Date());
     persist();
     const now = state.picks[w.id];
-    keepNote.hidden = !(now && now.choice === 'keep' && w.group === 'ai');
+    const shown = Boolean(keepNote.firstChild);
+    if (showKeep(now) && !shown) keepNote.replaceChildren(h('p', { class: 'keep-note' }, T.keepNote));
+    else if (!showKeep(now) && shown) keepNote.replaceChildren();
     nextBtn.textContent = now ? T.next : T.skip;
     clearBtn.hidden = !now;
   }
@@ -185,7 +190,7 @@ function resultCard() {
         status.textContent = ok ? T.copied : T.copyFailed;
         status.classList.toggle('err', !ok);
       } }, T.copy),
-      h('button', { type: 'button', class: 'btn ghost', onclick: () => download('my-words.txt', 'text/plain', text) }, T.download),
+      h('button', { type: 'button', class: 'btn ghost', onclick: () => download('my-words.txt', 'text/plain;charset=utf-8', text) }, T.download),
       h('button', { type: 'button', class: 'btn ghost', onclick: () => go(0) }, T.review)),
     status);
   return card;
@@ -217,7 +222,7 @@ function skillButton(way) {
   if (!L.myWordsText(state, W.words)) return h('p', { class: 'empty' }, T.nothingYet);
   return h('div', { class: 'actions' },
     h('button', { type: 'button', class: 'btn ghost',
-      onclick: () => download('SKILL.md', 'text/markdown', L.skillText(state, W.words, W.skill)) }, T.downloadSkill));
+      onclick: () => download('SKILL.md', 'text/markdown;charset=utf-8', L.skillText(state, W.words, W.skill)) }, T.downloadSkill));
 }
 
 function setupCard() {
