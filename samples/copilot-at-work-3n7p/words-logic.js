@@ -98,3 +98,10 @@ export function myWordsText(state, words) {
   out.push('When you write for me, follow these. Before you finish, check the draft against them.');
   return out.join('\n') + '\n';
 }
+
+// The same block as a Claude skill file (SKILL.md): a name and description header, then the words.
+export function skillText(state, words, skill) {
+  const body = myWordsText(state, words);
+  if (!body) return '';
+  return `---\nname: ${skill.name}\ndescription: ${skill.description}\n---\n\n` + body;
+}
