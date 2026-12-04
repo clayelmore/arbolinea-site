@@ -31,7 +31,7 @@ function cleanPicks(raw, byId) {
   const out = {};
   if (!isObj(raw)) return out;
   for (const [id, p] of Object.entries(raw)) {
-    if (validPick(byId[id], p)) out[id] = { choice: p.choice, own: p.choice === 'own' ? p.own.trim() : '', day: p.day };
+    if (validPick(byId.get(id), p)) out[id] = { choice: p.choice, own: p.choice === 'own' ? p.own.trim() : '', day: p.day };
   }
   return out;
 }
@@ -41,7 +41,7 @@ export function parseState(raw, words) {
   let v;
   try { v = JSON.parse(raw); } catch { return { state: emptyState(), backup: raw }; }
   if (!isObj(v) || v.version !== VERSION || !isObj(v.picks)) return { state: emptyState(), backup: raw };
-  const byId = Object.fromEntries(words.map((w) => [w.id, w]));
+  const byId = new Map(words.map((w) => [w.id, w])); // a Map, so ids like "constructor" or "__proto__" never match
   const sound = {};
   for (const f of SOUND_FIELDS) sound[f] = isObj(v.sound) && isStr(v.sound[f]) ? v.sound[f] : '';
   const reviews = Array.isArray(v.reviews) ? v.reviews.filter(isDay) : [];
