@@ -302,6 +302,7 @@ function tuneUpBlock(w) {
   return h('div', { class: 'tuneup' },
     h('h3', {}, T.tuneUpHead),
     h('p', {}, w.tuneUpNote),
+    h('p', {}, h('a', { href: 'words.html' }, T.wordsLink)),
     h('p', {}, T.tuneUpIntro),
     h('div', { class: 'field' }, area),
     h('div', { class: 'actions' }, btn, status));

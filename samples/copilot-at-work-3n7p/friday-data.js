@@ -278,6 +278,7 @@ window.FRIDAY = {
     tuneUpCopied: "Copied. Paste it into Copilot with your voice list.",
     tuneUpCopyFailed: "Could not copy here. Select the text in the box and copy it.",
     tuneUpListNote: "My voice list: (paste it here, or attach the file)",
+    wordsLink: "Then look over your words.",
     pickWeek: "Open a week",
     backupNote: "Saved data in this browser could not be read, so the page started fresh. The old data is kept under a backup key.",
     printAnswers: "Answers"

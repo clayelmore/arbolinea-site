@@ -792,7 +792,10 @@ window.COURSE = {
           "Keep only the suggestions that are true. One week's mood is not a pattern.",
           "Friday practice has the twelve weekly assignments and a button that sets up the Friday reminder in your calendar."
         ] },
-        { type: "links", items: [ { href: "friday.html", label: "Open Friday practice" } ] },
+        { type: "text", heading: "Your words", body: [
+          "Your words is a short page where you pick the plain words you really use in place of the words AI reaches for. It turns your picks into lines for your voice list, and shows how to put them in Claude, ChatGPT, or Copilot."
+        ] },
+        { type: "links", items: [ { href: "friday.html", label: "Open Friday practice" }, { href: "words.html", label: "Open Your words" } ] },
         { type: "accordion", heading: "Go further (if your plan includes it)", items: [
           { title: "A voice skill", body: [
             "A skill is a set of instructions Copilot saves and reuses. Describe your voice in Copilot Chat and ask it to make one. You review it and save it, and Copilot can use it on its own whenever you write. Skills are available only with Microsoft Copilot (Premium), the paid add-on.",

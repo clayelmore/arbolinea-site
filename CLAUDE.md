@@ -253,6 +253,19 @@ the wording, get the OK, push, and confirm the change is live on arbolinea.com.
   generated only from a script Clay approved (`narration-scripts.md`, `narration-scripts-2.md`); the
   exact text per clip is in `.ultron/copilot-course/audio-manifest.json`. Any new or changed clip needs
   his approval of the words first, and the transcript in `content.js` must match the audio.
+  `words.html` (with `words-data.js`, `words-logic.js`, `words-app.js`) is "Your words", added
+  2026-12-04 and linked from lesson 13, from Friday practice's tune-up weeks, and from its own card on
+  the samples page. A person picks the plain words they use in place of AI's favorite words, adds
+  their own habits, and gets a "My words" block with steps for Claude, ChatGPT, and Copilot. It keeps
+  everything in the visitor's browser (`localStorage` key `your-words-v1`) and must never send
+  anything anywhere. Every word traces to
+  `docs/superpowers/specs/2026-12-03-your-words-research/words-ledger.md` and every setup step to
+  `setup-ledger.md` there; the data test fails if the page and the ledgers disagree. Recheck the setup
+  steps before editing them, because these tools move their menus often. The Claude skill file is
+  named `SKILL.md`, which Claude's help pages write as `skill.md`, so a real upload should confirm it.
+  The course's `check-copy.mjs` skips its filler-word check on the AI word lines of `words-data.js` on
+  purpose, because those lines name the words to swap out. Tests:
+  `node --test .ultron/copilot-course/words-tests/`.
 - `samples/rise-demo-7k3q/` is an Articulate Rise web export (a generalized "How to use Rise"
   demo) shared by direct link only: https://arbolinea.com/samples/rise-demo-7k3q/
   Never link it from the site, the nav, or a sitemap; its index.html carries noindex.
