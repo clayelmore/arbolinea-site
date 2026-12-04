@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <!-- Unlisted work sample: shared by direct link only, never linked from the site. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Your words</title>
+  <meta name="description" content="Pick the plain words you really use, and put them in Claude, ChatGPT, or Copilot.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Public+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ----- Tokens, copied from the course page (index.html). ----- */
+    :root {
+      --page: #F4F7F5;
+      --surface: #FFFFFF;
+      --tint: #EEF4F8;
+      --line: #D9E0DB;
+      --line-strong: #B9C4BD;
+      --ink: #15201B;
+      --ink-2: #33423A;
+      --ink-3: #5C6B63;
+      --accent: #2F6E97;
+      --accent-ink: #1F4D6B;
+      --accent-soft: #DCEBF5;
+      --ok: #25663F;
+      --ok-soft: #E1F2E7;
+      --no: #A63C33;
+      --no-soft: #F8E4E1;
+      --band: #0E1411;
+      --band-text: #EFF3EE;
+      --band-muted: #B8C2BA;
+      --ice: #8FC6E8;
+      --font-display: "Space Grotesk", system-ui, sans-serif;
+      --font-body: "Public Sans", system-ui, sans-serif;
+      --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { background: var(--page); color-scheme: light; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--page); color: var(--ink-2); font-family: var(--font-body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+    h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; color: var(--ink); line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+    p { margin: 0; }
+    a { color: var(--accent); }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    [tabindex="-1"]:focus { outline: none; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    strong { color: var(--ink); font-weight: 600; }
+    .mono-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+
+    /* ----- Top bar ----- */
+    .topbar { background: var(--band); color: var(--band-text); border-bottom: 3px solid var(--ice); }
+    .topbar-in { width: min(1180px, 100% - 32px); margin: 0 auto; min-height: 56px; display: flex; align-items: center; gap: 12px; }
+    .topbar a { color: var(--band-text); text-decoration: none; font-family: var(--font-display); font-size: 16px; display: inline-flex; align-items: center; min-height: 44px; }
+    .topbar a:hover { text-decoration: underline; }
+    .topbar .tag { margin-left: auto; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--band-muted); }
+
+    /* ----- Page head ----- */
+    .wrap { width: min(1180px, 100% - 32px); margin: 0 auto; }
+    .page-head { padding: 34px 0 26px; }
+    .page-head h1 { font-size: clamp(32px, 6vw, 46px); margin-top: 8px; }
+    .page-head .intro { margin-top: 12px; font-size: 18px; max-width: 56ch; }
+    .backup-note { margin-top: 16px; padding: 12px 16px; border-left: 4px solid var(--accent); background: var(--surface); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 15px; }
+
+    /* ----- Cards ----- */
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; min-width: 0; }
+    @media (max-width: 420px) { .card { padding: 18px 16px; } }
+    .card > h2 { font-size: 20px; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .chip { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--tint); color: var(--accent-ink); border: 1px solid transparent; }
+    .chip.quiet { background: transparent; border-color: var(--line-strong); color: var(--ink-3); }
+    .empty { margin-top: 10px; font-size: 15px; color: var(--ink-3); }
+    .sample blockquote { margin: 6px 0 0; padding: 12px 16px; background: var(--page); border-left: 3px solid var(--line-strong); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--ink); font-size: 17px; }
+
+    /* ----- Picking ----- */
+    fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+    legend { padding: 0; font-family: var(--font-display); font-size: 19px; color: var(--ink); line-height: 1.3; }
+    .opts { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .opt { display: flex; gap: 12px; align-items: flex-start; background: var(--page); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 11px 14px; cursor: pointer; min-height: 48px; color: var(--ink); transition: border-color 150ms ease, background-color 150ms ease; }
+    .opt:hover { border-color: var(--accent); }
+    .opt:not(.locked):has(input:checked) { border-color: var(--accent); background: var(--tint); }
+    .opt input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--accent); flex: 0 0 auto; }
+    .actions { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .hint { font-size: 15px; color: var(--ink-3); }
+
+    /* ----- Buttons ----- */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--accent); color: #fff; border: 1px solid var(--accent); border-radius: 999px; padding: 10px 20px; min-height: 44px; font-weight: 500; cursor: pointer; text-decoration: none; font-size: 16px; line-height: 1.25; text-align: center; }
+    .btn:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
+    .btn:active { transform: translateY(1px); }
+    .btn.ghost { background: var(--surface); color: var(--accent-ink); border-color: var(--line-strong); }
+    .btn.ghost:hover { background: var(--tint); }
+    .btn.danger { background: var(--no); border-color: var(--no); }
+    .btn[aria-disabled="true"] { opacity: 0.55; cursor: default; }
+    .btn[aria-disabled="true"]:active { transform: none; }
+    .link-btn { background: none; border: 0; padding: 10px 0; min-height: 44px; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+    /* ----- Fields, status, confirm, footer ----- */
+    .field { margin-top: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-weight: 500; color: var(--ink); }
+    textarea, input[type="text"] { width: 100%; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); padding: 12px 14px; min-height: 44px; }
+    textarea { min-height: 260px; resize: vertical; line-height: 1.6; }
+    textarea:focus-visible, input[type="text"]:focus-visible { outline-offset: 1px; }
+    .status { font-size: 15px; }
+    .status.err { color: var(--no); }
+    .confirm { margin-top: 4px; padding: 14px; border: 1px solid var(--no); background: var(--no-soft); border-radius: var(--radius-sm); }
+    .confirm p { color: var(--ink); font-size: 15px; }
+    .confirm .actions { margin-top: 12px; }
+    .foot { border-top: 1px solid var(--line); padding: 22px 0 48px; font-size: 14px; color: var(--ink-3); }
+    .foot p + p { margin-top: 6px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+    /* ----- Your words ----- */
+    .narrow { max-width: 760px; }
+    .stack { display: flex; flex-direction: column; gap: 22px; padding-bottom: 40px; }
+    #stage { display: flex; flex-direction: column; gap: 22px; }
+    .group-note { margin-top: 6px; font-size: 15px; color: var(--ink-3); }
+    .sentence { margin: 16px 0 0; padding: 14px 18px; background: var(--page); border-left: 3px solid var(--accent); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--ink); font-size: 19px; }
+    .sentence strong { background: var(--accent-soft); padding: 0 3px; border-radius: 3px; }
+    .card fieldset { margin-top: 20px; }
+    .own-row { padding-left: 44px; }
+    .own-row input { max-width: 420px; }
+    .keep-note { margin-top: 10px; padding: 10px 14px; background: var(--tint); border-left: 4px solid var(--accent); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 15px; color: var(--ink); }
+    #words-out { min-height: 220px; font-family: var(--font-mono); font-size: 14px; background: var(--page); white-space: pre-wrap; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .tabs [role="tab"] { min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--accent-ink); cursor: pointer; }
+    .tabs [role="tab"][aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    [role="tabpanel"] { margin-top: 16px; }
+    [role="tabpanel"] h3 { font-size: 18px; margin-top: 14px; }
+    [role="tabpanel"] ol { margin: 8px 0 0; padding-left: 22px; }
+    [role="tabpanel"] li + li { margin-top: 6px; }
+    sup.ref { font-family: var(--font-mono); font-size: 11px; line-height: 0; margin-left: 2px; }
+    sup.ref a { text-decoration: none; }
+    .sources ol { margin: 10px 0 0; padding-left: 22px; font-size: 15px; }
+    .sources li + li { margin-top: 6px; }
+    .sources li:target { background: var(--accent-soft); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a href="./">Copilot at Work</a>
+      <span class="tag">Your words</span>
+    </div>
+  </header>
+  <div class="wrap narrow">
+    <div class="page-head">
+      <p class="mono-label">Copilot at Work, your voice</p>
+      <h1>Your words</h1>
+      <p class="intro" id="intro"></p>
+      <p class="hint" id="last-review" hidden></p>
+      <p class="backup-note" id="backup-note" hidden></p>
+    </div>
+    <noscript><p class="card">This page needs JavaScript to run. Everything stays in your browser.</p></noscript>
+    <main class="stack">
+      <div id="stage"></div>
+      <section class="card sources" id="sources" aria-labelledby="sources-h"></section>
+    </main>
+    <footer class="foot">
+      <p id="privacy"></p>
+      <p id="honesty"></p>
+    </footer>
+  </div>
+  <p class="sr" id="announce" aria-live="polite" role="status"></p>
+  <script src="words-data.js"></script>
+  <script type="module" src="words-app.js"></script>
+</body>
+</html>
