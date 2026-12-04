@@ -3,7 +3,7 @@
 // Setup steps and their sources: .../setup-ledger.md. The data test keeps this file and the ledgers in step.
 window.WORDS = {
   groups: [
-    { id: "ai", name: "Words AI reaches for", intro: "These words show up far more often in AI writing than in writing by people.", refs: ["wiki", "kobak"] },
+    { id: "ai", name: "Words AI reaches for", intro: "These words show up far more often since AI writing tools arrived.", refs: ["wiki", "kobak"] },
     { id: "office", name: "Office words", intro: "Plain language guidelines suggest a simpler word for each of these.", refs: ["plain"] }
   ],
   words: [
@@ -19,7 +19,7 @@ window.WORDS = {
     { id: "landscape", group: "ai", word: "landscape", phrase: "landscape", sentence: "The hiring landscape has changed since last year.", choices: ["market", "picture", "scene"], sources: ["wiki", "kobak"] },
     { id: "realm", group: "ai", word: "realm", phrase: "In the realm of", sentence: "In the realm of customer support, speed matters most.", choices: ["In", "When it comes to", "For"], sources: ["kobak"] },
     { id: "crucial", group: "ai", word: "crucial", phrase: "It is crucial that we", sentence: "It is crucial that we finish testing first.", choices: ["We have to", "We need to", "It's important that we"], sources: ["wiki", "kobak"] },
-    { id: "enhance", group: "ai", word: "enhance", phrase: "enhance", sentence: "The update will enhance the search page.", choices: ["improve", "upgrade", "fix up"], sources: ["wiki", "kobak"] },
+    { id: "enhance", group: "ai", word: "enhance", phrase: "enhance", sentence: "The update will enhance the search page.", choices: ["improve", "upgrade", "make better"], sources: ["wiki", "kobak"] },
     { id: "robust", group: "ai", word: "robust", phrase: "robust", sentence: "We need a robust plan for the move.", choices: ["solid", "strong", "detailed"], sources: ["wiki"] },
     { id: "seamless", group: "ai", word: "seamless", phrase: "seamless", sentence: "The switch should be seamless for customers.", choices: ["smooth", "easy", "painless"], sources: ["kobak"] },
     { id: "comprehensive", group: "ai", word: "comprehensive", phrase: "comprehensive", sentence: "Here is a comprehensive overview of the plan.", choices: ["full", "complete", "detailed"], sources: ["kobak"] },
@@ -44,7 +44,7 @@ window.WORDS = {
         { text: "Select Your Claude. In the older layout, select Account.", refs: ["claude-prefs"] },
         { text: "Under Instructions, paste your words. They apply to all your chats.", refs: ["claude-prefs"] }
       ] },
-      { title: "The full way, a voice skill", download: "skill", note: "Turn on code execution first. On Team and Enterprise plans, an owner turns skills on.", steps: [
+      { title: "The full way, a voice skill", download: "skill", note: "On Team and Enterprise plans, your owner's settings decide whether you can add skills.", steps: [
         { text: "Open Settings, then Capabilities. Turn on Code execution and file creation. In the updated layout, it is called Create and edit files.", refs: ["claude-skills"] },
         { text: "Download your words as a skill file below. Put the SKILL.md file in a folder named my-voice, and zip the folder.", refs: ["claude-skills"] },
         { text: "Go to Customize, then Skills. Click the plus button, then Create skill, then Upload a skill, and upload your ZIP file.", refs: ["claude-skills"] }
@@ -120,7 +120,7 @@ window.WORDS = {
     downloadSkill: "Download as a skill file",
     review: "Review my words",
     setupHead: "Put it in your AI",
-    setupIntro: "Pick your tool. The quick way works in every chat. The full way keeps your words in one place you can update.",
+    setupIntro: "Pick your tool. The quick way is a setting your AI reads in most of your chats. The full way keeps your words in one place you can update.",
     sourcesHead: "Sources",
     checked: "Setup steps checked December 2026. These tools change their menus often, so a name may differ.",
     startOver: "Start over",
