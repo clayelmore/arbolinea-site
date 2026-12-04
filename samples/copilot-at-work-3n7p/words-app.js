@@ -45,10 +45,13 @@ let state;
 }
 function persist() { write(KEY, JSON.stringify(state)); }
 
+// A newer announcement replaces one still waiting, so only the last is spoken.
+let announceTimer = 0;
 function announce(text) {
   const el = $('announce');
   el.textContent = '';
-  setTimeout(() => { el.textContent = text; }, 60);
+  clearTimeout(announceTimer);
+  announceTimer = setTimeout(() => { el.textContent = text; }, 60);
 }
 
 // ----- View state (not stored): a word index, 'sound', or 'result'. -----
@@ -67,6 +70,7 @@ function go(step) {
   render();
   const title = $('stage-title');
   if (title) { title.focus({ preventScroll: true }); title.scrollIntoView({ block: 'nearest' }); }
+  if (typeof step === 'number') announce(title.textContent);
 }
 
 // ----- One word card -----
@@ -84,8 +88,10 @@ function wordCard(i) {
   const nextBtn = h('button', { type: 'button', class: 'btn', onclick: () => go(i === LAST ? 'sound' : i + 1) }, pick ? T.next : T.skip);
   const clearBtn = h('button', { type: 'button', class: 'link-btn', hidden: !pick, onclick: () => {
     update(null);
-    for (const r of card.querySelectorAll(`input[name="${name}"]`)) r.checked = false;
+    const radios = card.querySelectorAll(`input[name="${name}"]`);
+    for (const r of radios) r.checked = false;
     ownInput.value = '';
+    radios[0].focus(); // this button hides itself, so focus goes back to the choices
   } }, T.clear);
   // A click or tap on Something else moves into its box. Arrow keys do not, so a keyboard user
   // moving through the choices can still reach Keep (Tab from this choice also lands in the box).
@@ -173,7 +179,7 @@ function resultCard() {
       h('button', { type: 'button', class: 'btn', onclick: async () => {
         let ok = false;
         try { await navigator.clipboard.writeText(text); ok = true; } catch {
-          box.select();
+          box.focus(); box.select();
           try { ok = document.execCommand('copy'); } catch { ok = false; }
         }
         status.textContent = ok ? T.copied : T.copyFailed;
@@ -205,9 +211,10 @@ function tabKeys(e) {
 }
 
 // A way marked download: "skill" gets a button after its steps (its steps say "below").
-// It shows only when there is something to put in the file.
+// With nothing picked yet, a short hint stands in its place, so "below" still points at something.
 function skillButton(way) {
-  if (way.download !== 'skill' || !L.myWordsText(state, W.words)) return null;
+  if (way.download !== 'skill') return null;
+  if (!L.myWordsText(state, W.words)) return h('p', { class: 'empty' }, T.nothingYet);
   return h('div', { class: 'actions' },
     h('button', { type: 'button', class: 'btn ghost',
       onclick: () => download('SKILL.md', 'text/markdown', L.skillText(state, W.words, W.skill)) }, T.downloadSkill));
@@ -231,7 +238,7 @@ function setupCard() {
 function startOverCard() {
   const card = h('section', { class: 'card', 'aria-label': T.startOver });
   if (!view.confirming) {
-    card.append(h('button', { type: 'button', class: 'btn ghost', onclick: () => { view.confirming = true; render(); $('so-yes').focus(); } }, T.startOver));
+    card.append(h('button', { type: 'button', class: 'btn ghost', id: 'so-open', onclick: () => { view.confirming = true; render(); $('so-yes').focus(); } }, T.startOver));
     return card;
   }
   card.append(h('div', { class: 'confirm' },
@@ -239,12 +246,13 @@ function startOverCard() {
     h('div', { class: 'actions' },
       h('button', { type: 'button', class: 'btn danger', id: 'so-yes', onclick: () => {
         state = L.emptyState();
-        remove(KEY);
+        remove(KEY); // the backup key, if any, stays
+        $('backup-note').hidden = true;
         headNote();
         go(0);
-        announce(T.startOver);
+        announce(T.cleared); // replaces the progress announcement go(0) queued
       } }, T.startOverYes),
-      h('button', { type: 'button', class: 'btn ghost', onclick: () => { view.confirming = false; render(); } }, T.cancel))));
+      h('button', { type: 'button', class: 'btn ghost', onclick: () => { view.confirming = false; render(); $('so-open').focus(); } }, T.cancel))));
   return card;
 }
 

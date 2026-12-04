@@ -127,6 +127,7 @@ window.WORDS = {
     startOverConfirm: "This clears your picks and your sound from this browser. It cannot be undone.",
     startOverYes: "Yes, clear them",
     cancel: "Cancel",
+    cleared: "Your picks and your sound are cleared.",
     privacy: "Everything you pick stays in this browser. Nothing is sent anywhere.",
     honesty: "Written with Claude, like lessons 12 and 13."
   }
