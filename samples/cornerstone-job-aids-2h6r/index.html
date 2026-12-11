@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cornerstone boilerplates</title>
+  <meta name="description" content="A reader for the Cornerstone administrator job aid boilerplates: one document at a time, with an outline and search.">
+  <style>
+    /* ----- Tokens. Same reading surface as the Arbolinea course sample, system type. ----- */
+    :root {
+      --page: #F4F7F5;
+      --surface: #FFFFFF;
+      --tint: #EEF4F8;
+      --line: #D9E0DB;
+      --line-strong: #B9C4BD;
+      --ink: #15201B;
+      --ink-2: #33423A;
+      --ink-3: #5C6B63;
+      --accent: #2F6E97;
+      --accent-ink: #1F4D6B;
+      --accent-soft: #DCEBF5;
+      --band: #0E1411;
+      --band-text: #EFF3EE;
+      --band-muted: #B8C2BA;
+      --ice: #8FC6E8;
+      --font-display: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+      --font-body: -apple-system, "Segoe UI", system-ui, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --col: 820px;
+      --nav-w: 320px;
+      --topbar: 60px;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { background: var(--page); color-scheme: light; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--page); color: var(--ink-2); font-family: var(--font-body); font-size: 16.5px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; color: var(--ink); line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
+    p { margin: 0; }
+    a { color: var(--accent); }
+    button { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    strong { color: var(--ink); font-weight: 600; }
+    code { font-family: var(--font-mono); font-size: 0.9em; background: var(--tint); padding: 1px 5px; border-radius: 4px; }
+
+    /* ----- Top bar ----- */
+    .topbar { position: sticky; top: 0; z-index: 20; height: var(--topbar); background: var(--band); color: var(--band-text); display: flex; align-items: center; gap: 14px; padding: 0 16px; border-bottom: 1px solid #26302A; }
+    .topbar .brand { display: flex; align-items: center; gap: 10px; color: var(--band-text); text-decoration: none; font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+    .topbar .brand svg { width: 22px; height: 22px; color: var(--ice); }
+    .topbar .kicker { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--band-muted); margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .menu-btn { display: none; background: transparent; border: 1px solid #3A463F; color: var(--band-text); border-radius: 8px; padding: 6px 10px; cursor: pointer; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; }
+
+    /* ----- Layout: outline + document ----- */
+    .shell { display: grid; grid-template-columns: var(--nav-w) minmax(0, 1fr); min-height: calc(100vh - var(--topbar)); }
+    .outline { background: var(--surface); border-right: 1px solid var(--line); padding: 18px 14px 40px; position: sticky; top: var(--topbar); height: calc(100vh - var(--topbar)); overflow-y: auto; }
+    .outline-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px 8px; }
+    .outline h2 { font-size: 12px; font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin: 0; }
+    .outline .outline-close { display: none; border: 1px solid var(--line-strong); border-radius: 999px; padding: 6px 14px; font-size: 14px; color: var(--accent-ink); background: var(--surface); }
+    .search { position: relative; margin: 0 4px 14px; }
+    .search input { width: 100%; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 9px 12px; font: inherit; font-size: 15px; background: var(--page); color: var(--ink); }
+    .search input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+    .search .count { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3); margin: 6px 4px 0; letter-spacing: 0.04em; }
+    .group-title { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin: 18px 8px 6px; }
+    .outline ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+    .outline button[data-id] { width: 100%; text-align: left; background: transparent; border: 0; border-radius: var(--radius-sm); padding: 7px 10px; display: flex; gap: 10px; align-items: baseline; cursor: pointer; color: var(--ink-2); line-height: 1.3; font-size: 14.5px; }
+    .outline button[data-id]:hover { background: var(--tint); }
+    .outline button[data-id][aria-current="page"] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 500; }
+    .outline .id { flex: 0 0 46px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
+    .outline button[data-id][aria-current="page"] .id { color: var(--accent-ink); }
+    .outline .master-link { margin: 0 4px 6px; }
+    .outline .master-link button { font-weight: 500; }
+
+    main { min-width: 0; overflow-x: hidden; }
+    .body a { overflow-wrap: anywhere; }
+    .body p, .body li, .body td { overflow-wrap: break-word; }
+    .doc { width: min(var(--col), 100% - 32px); margin: 0 auto; padding: 36px 0 80px; }
+    .doc-head { padding: 8px 0 24px; border-bottom: 1px solid var(--line); margin-bottom: 30px; }
+    .doc-head .count { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .doc-head h1 { font-size: clamp(28px, 4.2vw, 38px); margin-top: 10px; }
+    .doc-head .meta { margin-top: 14px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); letter-spacing: 0.03em; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+    .doc-head .meta a { color: var(--accent); }
+    .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .jump a { font-size: 13px; text-decoration: none; color: var(--accent-ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+    .jump a:hover { background: var(--accent-soft); }
+
+    /* ----- Body content (pandoc output) ----- */
+    .body > * + * { margin-top: 14px; }
+    .body h2 { font-size: 24px; margin-top: 38px; padding-top: 6px; scroll-margin-top: calc(var(--topbar) + 16px); }
+    .body h3 { font-size: 18px; margin-top: 26px; }
+    .body h4 { font-size: 16px; margin-top: 20px; }
+    .body p.note, .body > p:nth-of-type(2) { }
+    .body ul, .body ol { margin: 12px 0 0; padding-left: 24px; }
+    .body li + li { margin-top: 7px; }
+    .body li > ul, .body li > ol { margin-top: 7px; }
+    .body ol li strong:first-child { color: var(--ink); }
+    .body table { width: 100%; border-collapse: collapse; margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; font-size: 15px; }
+    .body th, .body td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+    .body th { background: var(--tint); font-weight: 600; color: var(--ink); font-size: 13.5px; }
+    .body tr:last-child td { border-bottom: 0; }
+    .body td:first-child { white-space: nowrap; }
+    .body td:first-child:has(+ td + td) { white-space: normal; }
+    .body td:first-child a { white-space: nowrap; }
+    .body pre { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px 16px; overflow-x: auto; font-size: 14px; }
+    .body blockquote { margin: 14px 0 0; border-left: 4px solid var(--accent); background: var(--surface); padding: 12px 18px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+    .callout { border-left: 4px solid var(--accent); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; padding: 14px 20px; margin-top: 18px; }
+    .callout .label { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+    mark { background: #FFF1A8; color: inherit; padding: 0 2px; border-radius: 3px; }
+
+    /* ----- Prev / next ----- */
+    .doc-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .doc-nav button { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 12px 16px; cursor: pointer; text-align: left; max-width: 48%; color: var(--ink); }
+    .doc-nav button:hover { background: var(--tint); }
+    .doc-nav .dir { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
+    .doc-nav .next { text-align: right; margin-left: auto; }
+
+    /* ----- Search results ----- */
+    .results h1 { font-size: 28px; }
+    .results .hit { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; margin-top: 14px; cursor: pointer; }
+    .results .hit:hover { border-color: var(--accent); }
+    .results .hit h3 { font-size: 17px; }
+    .results .hit .id { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); margin-right: 8px; }
+    .results .hit p { margin-top: 6px; font-size: 15px; color: var(--ink-2); }
+
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: 1fr; }
+      .menu-btn { display: inline-block; }
+      .outline { position: fixed; inset: var(--topbar) 0 0 0; height: auto; z-index: 15; transform: translateX(-100%); transition: transform 200ms ease; }
+      .outline.open { transform: none; }
+      .outline .outline-close { display: inline-block; }
+      .topbar .kicker { display: none; }
+      .body td:first-child { white-space: normal; }
+      .body table { display: block; overflow-x: auto; }
+      .doc-nav { flex-direction: column; }
+      .doc-nav button { max-width: none; }
+      .doc-nav .next { text-align: left; margin-left: 0; }
+    }
+    @media print {
+      .topbar, .outline, .doc-nav, .jump, .search { display: none !important; }
+      .shell { display: block; }
+      .doc { width: auto; padding: 0; }
+      body { font-size: 11pt; background: #fff; }
+    }
+  </style>
+</head>
+<body data-md-base="md/" data-pdf-base="pdf/" data-captures="off">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 18h20M14 25h20M14 32h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-controls="outline" aria-expanded="false">Documents</button>
+    <a class="brand" href="../"><svg><use href="#mark"/></svg><span id="siteTitle">Cornerstone boilerplates</span></a>
+    <span class="kicker" id="kicker"></span>
+  </header>
+
+  <div class="shell">
+    <nav class="outline" id="outline" aria-label="Document outline">
+      <div class="outline-head"><h2>Documents</h2><button type="button" class="outline-close" id="outlineClose">Close</button></div>
+      <div class="search">
+        <label class="sr" for="q">Search the documents</label>
+        <input id="q" type="search" placeholder="Search all documents" autocomplete="off">
+        <div class="count" id="qCount"></div>
+      </div>
+      <div class="master-link" id="masterLink"></div>
+      <div id="outlineGroups"></div>
+    </nav>
+    <main id="main"></main>
+  </div>
+
+  <script src="content.js"></script>
+  <script>
+    (function () {
+      const lib = window.LIBRARY;
+      const main = document.getElementById("main");
+      if (!lib) {
+        main.innerHTML = '<section class="doc"><div class="callout"><div class="label">Content did not load</div><p>content.js is missing. Run scripts/build_boilerplate_web.py to generate it from the Markdown files.</p></div></section>';
+        return;
+      }
+      const docs = [];
+      lib.groups.forEach(g => g.docs.forEach(d => { d.group = g; docs.push(d); }));
+      const byId = Object.fromEntries(docs.map(d => [d.id, d]));
+      byId[lib.master.id] = lib.master;
+      const showCaptures = lib.captures && document.body.dataset.captures !== "off";
+      if (showCaptures) byId[lib.captures.id] = lib.captures;
+      document.getElementById("kicker").textContent = lib.kicker + " · built " + lib.built;
+      document.title = lib.title;
+
+      const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      const el = html => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+
+      /* ----- Outline ----- */
+      const outline = document.getElementById("outline");
+      const groupsEl = document.getElementById("outlineGroups");
+      const masterEl = document.getElementById("masterLink");
+      masterEl.appendChild(el(`<button type="button" data-id="${esc(lib.master.id)}"><span class="id">${esc(lib.master.id)}</span><span>Master file: every document and how to adapt the set</span></button>`));
+      if (showCaptures) masterEl.appendChild(el(`<button type="button" data-id="${esc(lib.captures.id)}"><span class="id">List</span><span>Screen captures to make</span></button>`));
+      lib.groups.forEach(g => {
+        groupsEl.appendChild(el(`<div class="group-title">${esc(g.key)}. ${esc(g.name)}</div>`));
+        const ol = el("<ol></ol>");
+        g.docs.forEach(d => ol.appendChild(el(`<li><button type="button" data-id="${esc(d.id)}"><span class="id">${esc(d.id)}</span><span>${esc(d.title)}</span></button></li>`)));
+        groupsEl.appendChild(ol);
+      });
+      outline.addEventListener("click", e => {
+        const b = e.target.closest("button[data-id]");
+        if (!b) return;
+        location.hash = "#" + b.dataset.id;
+        closeOutline();
+      });
+
+      /* ----- Mobile outline ----- */
+      const menuBtn = document.getElementById("menuBtn");
+      const closeBtn = document.getElementById("outlineClose");
+      function closeOutline() { outline.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+      menuBtn.addEventListener("click", () => { const open = outline.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", String(open)); });
+      closeBtn.addEventListener("click", closeOutline);
+
+      /* ----- Rendering a document ----- */
+      function linkCrossRefs(html) {
+        return html.replace(/\bCS-(\d\d)\b/g, (m, n) => byId[m] ? `<a href="#${m}">${m}</a>` : m);
+      }
+      function render(id) {
+        const d = byId[id] || lib.master;
+        const isMaster = d === lib.master || d === lib.captures;
+        const i = docs.indexOf(d);
+        const count = d === lib.master ? "Master file" : d === lib.captures ? "Working list" : `${d.group.key}. ${d.group.name} · document ${i + 1} of ${docs.length}`;
+        const metaBits = [];
+        if (d.kind) metaBits.push(`<span>${esc(d.kind)}</span>`);
+        if (d.version) metaBits.push(`<span>${esc(d.version)}</span>`);
+        if (d.source) metaBits.push(`<span>${esc(d.source)}</span>`);
+        const mdBase = document.body.dataset.mdBase, pdfBase = document.body.dataset.pdfBase;
+        if (mdBase) metaBits.push(`<a href="${mdBase}${esc(d.file)}">Markdown</a>`);
+        if (pdfBase && d !== lib.captures) metaBits.push(`<a href="${pdfBase}${esc(d.pdf)}" target="_blank" rel="noopener">PDF</a>`);
+        const jump = d.sections.length ? `<div class="jump">${d.sections.map(s => `<a href="#${esc(id)}/${esc(s[0])}">${esc(s[1])}</a>`).join("")}</div>` : "";
+        const prev = docs[i - 1], next = docs[i + 1];
+        const nav = isMaster ? "" : `<nav class="doc-nav" aria-label="Previous and next document">${prev ? `<button type="button" data-id="${esc(prev.id)}"><span class="dir">Previous</span>${esc(prev.id)} ${esc(prev.title)}</button>` : "<span></span>"}${next ? `<button type="button" class="next" data-id="${esc(next.id)}"><span class="dir">Next</span>${esc(next.id)} ${esc(next.title)}</button>` : ""}</nav>`;
+        main.innerHTML = `<article class="doc" aria-labelledby="h-doc"><header class="doc-head"><div class="count">${esc(count)}</div><h1 id="h-doc">${esc(d.title)}</h1><div class="meta"><span>${esc(d.id)}</span>${metaBits.join("")}</div>${jump}</header><div class="body">${linkCrossRefs(d.html)}</div>${nav}</article>`;
+        // The boilerplate note is the second paragraph; show it as a callout.
+        const ps = main.querySelectorAll(".body > p");
+        ps.forEach(p => { if (/^Boilerplate: /.test(p.textContent)) { const c = el(`<div class="callout"><div class="label">Boilerplate</div></div>`); p.replaceWith(c); p.textContent = p.textContent.replace(/^Boilerplate: (\w)/, (m, c) => c.toUpperCase()); c.appendChild(p); } });
+        outline.querySelectorAll("button[data-id]").forEach(b => { if (b.dataset.id === d.id) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+        const cur = outline.querySelector('button[aria-current="page"]');
+        if (cur) cur.scrollIntoView({ block: "nearest" });
+      }
+      main.addEventListener("click", e => {
+        const b = e.target.closest("button[data-id]");
+        if (b) location.hash = "#" + b.dataset.id;
+      });
+
+      /* ----- Search ----- */
+      const q = document.getElementById("q");
+      const qCount = document.getElementById("qCount");
+      function snippet(text, term) {
+        const i = text.indexOf(term);
+        if (i < 0) return "";
+        const a = Math.max(0, i - 70), b = Math.min(text.length, i + term.length + 90);
+        const raw = (a > 0 ? "…" : "") + text.slice(a, b) + (b < text.length ? "…" : "");
+        return esc(raw).replace(new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), m => `<mark>${m}</mark>`);
+      }
+      function search(term) {
+        term = term.trim().toLowerCase();
+        if (term.length < 2) { qCount.textContent = ""; return false; }
+        const words = term.split(/\s+/);
+        const hits = [lib.master, ...(showCaptures ? [lib.captures] : []), ...docs].filter(d => words.every(w => d.text.includes(w) || d.title.toLowerCase().includes(w)));
+        qCount.textContent = hits.length + (hits.length === 1 ? " document" : " documents");
+        main.innerHTML = `<section class="doc results"><h1>Search: ${esc(term)}</h1><p style="margin-top:8px;color:var(--ink-3)">${hits.length} of ${docs.length + 1 + (showCaptures ? 1 : 0)} documents mention it.</p>${hits.map(d => `<div class="hit" data-id="${esc(d.id)}" role="link" tabindex="0"><h3><span class="id">${esc(d.id)}</span>${esc(d.title)}</h3><p>${snippet(d.text, words[0]) || esc(d.summary)}</p></div>`).join("")}</section>`;
+        outline.querySelectorAll("button[aria-current]").forEach(b => b.removeAttribute("aria-current"));
+        return true;
+      }
+      q.addEventListener("input", () => { if (!search(q.value)) route(); });
+      main.addEventListener("click", e => { const h = e.target.closest(".hit[data-id]"); if (h) { q.value = ""; qCount.textContent = ""; location.hash = "#" + h.dataset.id; } });
+      main.addEventListener("keydown", e => { const h = e.target.closest(".hit[data-id]"); if (h && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); h.click(); } });
+
+      /* ----- Routing: #CS-12 or #CS-12/section-id ----- */
+      let shown = null;
+      function route() {
+        const hash = decodeURIComponent(location.hash.slice(1));
+        const [id, section] = hash.split("/");
+        const target = byId[id] ? id : lib.master.id;
+        if (shown !== target) { render(target); shown = target; }
+        if (section) { const h = main.querySelector("#" + CSS.escape(section)); if (h) h.scrollIntoView({ block: "start" }); }
+        else window.scrollTo(0, 0);
+      }
+      window.addEventListener("hashchange", route);
+      route();
+    })();
+  </script>
+</body>
+</html>
