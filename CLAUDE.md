@@ -245,6 +245,11 @@ the wording, get the OK, push, and confirm the change is live on arbolinea.com.
   Their facts and sources are in `.ultron/copilot-course/lesson-voice-draft.md` and
   `lesson-ai-tells-draft.md`; Microsoft moves these features often, so recheck the click paths and
   license notes before editing them.
+  Lesson 14 ("When AI gets it wrong: better prompts for better answers", id `wrong`, about 30 minutes),
+  added 2026-12-13, was written with Claude from Clay's own brief. Its figures come only from the three
+  articles in its Sources list and were checked against them; see
+  `.ultron/copilot-course/lesson-wrong-draft.md` before changing a number. `better-answers-card.html`
+  is its one-page printable card and draws its words from that lesson's blocks that carry a `card` name.
   `friday.html` (with `friday-data.js`, `friday-logic.js`, `friday-app.js`) is "Friday practice", the
   weekly companion linked from lesson 13 and from its own card on the samples page (added 2026-11-20):
   a warm-up question, ten minutes of writing with no AI, a

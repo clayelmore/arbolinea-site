@@ -15,11 +15,13 @@
 
   Block types the page can draw: heading, text, statement, list, twocol, accordion, tabs,
   flashcards, process, mockup, beforeafter, labeled, sorting, scenario, knowledge, quiz,
-  continue, divider, image, demo, prompts, links, reveal, audio.
+  continue, divider, image, demo, prompts, links, reveal, audio, table.
 
   An image block is always a real screen capture (a drawn screen is a mockup block). It needs
   the file under img/, an alt sentence, real: true, and the source app, such as "Copilot in Word".
   The caption always names the source. A demo block is a list of such steps.
+
+  better-answers-card.html draws the blocks in the "wrong" lesson that carry a `card` name.
 
   Inline marks inside any text: **bold** and `code`.
 */
@@ -28,9 +30,9 @@ window.COURSE = {
   kicker: "A short course",
   description: "The everyday tasks people do with Microsoft Copilot in Outlook, Teams, Word, Excel, and PowerPoint, and how to do them well.",
   author: "Clay Elmore",
-  madeWithTool: "The text of the first eleven lessons was drafted with Copilot Chat on a personal Microsoft account. The two lessons on voice were written with Claude. Copilot could have drafted them too; the point was to show the same approach with a different AI.",
+  madeWithTool: "The text of the first eleven lessons was drafted with Copilot Chat on a personal Microsoft account. Three later lessons were written with Claude. Copilot could have drafted them too; the point was to show the same approach with a different AI.",
   madeWithShort: "Lesson text drafted with Copilot Chat. See the last lesson.",
-  madeLine: "The first eleven lessons were drafted with Copilot Chat on a personal Microsoft account. The two lessons on voice were written with Claude. Copilot could have drafted them too; the point was to show the same approach with a different AI. The last lesson shows the prompts and what changed.",
+  madeLine: "The first eleven lessons were drafted with Copilot Chat on a personal Microsoft account. Three later lessons were written with Claude. Copilot could have drafted them too; the point was to show the same approach with a different AI. The last lesson shows the prompts and what changed.",
   welcome: { src: "audio/welcome.mp3", title: "Listen: welcome from Clay", length: "28 sec", transcript: "Hi, I'm Clay. Thanks for giving this course a few minutes. It is about Microsoft Copilot - not the big promises, just the everyday tasks. Catching up on a thread you missed, a meeting you could not attend, a first draft when the page is blank, a formula you do not want to write. Thirteen short lessons, a quiz, and at the end I show you how I built this, including what Copilot wrote and what I changed. Let's get started." },
 
   /* ---------- Prompts: one list, used by the lesson cards, the desk card, and the library ---------- */
@@ -82,7 +84,13 @@ window.COURSE = {
     { id: "voice-remember", app: "Copilot Chat", task: "Save one preference", prompt: "Remember that I sign off with \"Thanks,\" and my first name.", note: "Copilot answers Memory updated. You can see and delete saved memories in Personalization." },
     { id: "voice-example", app: "Word", task: "Match an example I like", prompt: "Here is an update I wrote that I liked. Write this week's update the same way.", note: "Then say why you like it, so Copilot has the rule as well as the example." },
     { id: "voice-tuneup", app: "Copilot Chat", task: "Monthly voice tune-up", prompt: "Here is what I wrote this month without AI, and here is my voice list. What has changed or is missing? Suggest updates to the list, and quote the lines from my writing that show each one.", note: "Keep only the suggestions that are true. One week's mood is not a pattern." },
-    { id: "voice-skill", app: "Copilot Chat", task: "Make a voice skill (Premium)", prompt: "Make a skill called my-voice. Use it whenever I ask you to write or rewrite something for me. Follow the voice and taste list below, and before you finish, check the draft against it.", note: "Skills need Microsoft Copilot (Premium), the paid add-on. Paste your voice list below the prompt." }
+    { id: "voice-skill", app: "Copilot Chat", task: "Make a voice skill (Premium)", prompt: "Make a skill called my-voice. Use it whenever I ask you to write or rewrite something for me. Follow the voice and taste list below, and before you finish, check the draft against it.", note: "Skills need Microsoft Copilot (Premium), the paid add-on. Paste your voice list below the prompt." },
+    { id: "wrong-count", app: "Copilot Chat", task: "Get a count you can check", prompt: "List every action item in these notes, numbered, then tell me how many there are.", note: "The list gives it something real to count, and gives you something to check." },
+    { id: "wrong-dates", app: "Word", task: "Find every date in a long document", prompt: "List every date and deadline in this document, with the page or section.", note: "A summary can skip the one deadline that mattered. A list of dates is easier to check." },
+    { id: "wrong-quote", app: "Copilot Chat", task: "Ask for the exact line", prompt: "Quote the sentence from the document that supports this.", note: "If it can't point to one, treat the answer as a guess. If it can, open the document and look." },
+    { id: "wrong-unsure", app: "Copilot Chat", task: "Ask what it is unsure about", prompt: "Tell me anything you're unsure about or had to assume.", note: "Add it to the end of any prompt that matters." },
+    { id: "wrong-compare", app: "Copilot Chat", task: "Compare two options fairly", prompt: "Using [select the two proposals with /], compare vendor A and vendor B on price, timeline, and support. List the strengths and weaknesses of each in a table, quote where each point came from, and tell me anything you're unsure about.", note: "It asks for both sides, so it does not lead Copilot to one. The slash needs a work account." },
+    { id: "wrong-ideas", app: "Copilot Chat", task: "Get past the obvious ideas", prompt: "Skip the obvious ideas. Give me 10 that most people wouldn't think of.", note: "Say what the ideas are for first. The most common ones tend to come first." }
   ],
 
   lessons: [
@@ -835,8 +843,230 @@ window.COURSE = {
       ] },
 
     /* ---------- 14 ---------- */
-    { id: "quiz", title: "Final quiz", kind: "quiz", minutes: 5, madeWith: "copilot", madeLine: "Eleven questions drafted with Copilot Chat, two added later. See the last lesson.",
-      intro: "Thirteen questions, at least one per lesson. Answer them all; you get feedback on each one and a score at the end.",
+    { id: "wrong", title: "When AI gets it wrong: better prompts for better answers", apps: ["Copilot Chat", "Word", "Excel"], minutes: 30, madeWith: "claude", madeLine: "Added later, and written with Claude. See the last lesson.",
+      intro: "An AI tool can be wrong and sound sure of it. This lesson shows why that happens, where it happens most, and how to ask so you get an answer you can use. It is the long one: about 30 minutes, with a 10-minute exercise.",
+      blocks: [
+        { type: "list", heading: "By the end, you can", items: [
+          "Explain in plain terms why an AI tool can give a confident wrong answer.",
+          "Recognize the common situations where AI output needs extra checking.",
+          "Rewrite a weak prompt so it is more likely to get a correct, useful answer.",
+          "Decide when to trust an answer, when to verify it, and when to use a different tool."
+        ] },
+        { type: "text", body: "This is for anyone who uses Copilot for everyday work. You do not need a technical background." },
+        { type: "text", heading: "First, pick a number", body: ["Write down a random number from 1 to 10. Go with the first one you think of. You will need it later in this lesson.", "Doing this with a group? Have everyone write one down and keep it to themselves for now."] },
+
+        { type: "mockup", heading: "How many Es are in \"seventeen\"?", app: "An AI chat tool", bot: "AI", placeholder: "Type a message", alt: "A drawing of an AI chat. You ask it to spell out the number 17 and it answers Seventeen. You ask how many Es are in that word and it answers that Seventeen has 3 Es.", messages: [
+          { from: "you", text: "Can you spell out the number 17?" },
+          { from: "ai", text: "Seventeen." },
+          { from: "you", text: "How many Es are in that word?" },
+          { from: "ai", text: "\"Seventeen\" has 3 Es." }
+        ], caption: "A real exchange with an AI chat tool, redrawn here." },
+        { type: "text", body: ["The correct answer is 4: S-**E**-V-**E**-N-T-**E**-**E**-N. The double E in \"teen\" is the easy one to miss.", "The same question, asked a slightly different way, got the right answer. This time the AI spelled 17 with the letters split out, S-E-V-E-N-T-E-E-N, and then it counted 4 Es. The letters were on the page, so it had something real to count."] },
+        { type: "text", heading: "Stop and think", body: "Does this prove AI can't be trusted, or does it prove something about how we ask? Settle on your answer before you read on. If you are in a group, talk it over." },
+        { type: "statement", label: "The honest answer", text: "Both. The prompt matters. But the tool also gave a confident wrong answer with no warning, and that is a fair criticism." },
+
+        { type: "text", heading: "How AI reads text", body: "An AI tool writes by predicting a likely answer. Unless it searches your files or the web first, it is not looking anything up. And it is not working out the answer the way a calculator does. Three facts explain most mistakes." },
+        { type: "list", style: "number", items: [
+          "It reads chunks, not letters. Text is broken into pieces called tokens. A common word like \"seventeen\" might be one or two tokens, so the tool never sees the individual letters unless they are written out.",
+          "It predicts the most typical answer. It learned from huge amounts of human writing, and it produces what a typical answer looks like. Usually that is also the right answer. Sometimes it is not.",
+          "It sounds just as sure when it is wrong. Tone tells you nothing about accuracy. It rarely says \"I'm guessing.\""
+        ] },
+        { type: "statement", label: "Still worth using", text: "None of this makes the tool useless. It means knowing where its blind spots are, and asking in a way that works around them." },
+
+        { type: "text", heading: "Nine places AI goes wrong", body: "Eight of them are in these tabs, two to a tab. Each has an example, why it happens, and the fix. The ninth is random picks, and it gets its own section after this one." },
+        { type: "tabs", heading: "The first eight", items: [
+          { title: "Counts and math", body: [
+            "**Counting letters, words, or characters**",
+            "Example: \"Seventeen\" has 3 Es, when it has 4. Or a \"150-word summary\" that is really 190 words.",
+            "Why it happens: it sees tokens, not letters.",
+            "Fix: have it write the items out one per line, numbered, and then count. Check word limits with Word's word count.",
+            "**Exact math and calculations**",
+            "Example: a total that is off by a few hundred dollars, or a percentage that does not match its own numbers.",
+            "Why it happens: it predicts what the answer looks like instead of calculating it.",
+            "Fix: ask it to show each step. Or do the math in Excel, and use AI to explain or format the result."
+          ] },
+          { title: "Facts", body: [
+            "**Made-up facts, quotes, sources, or links**",
+            "Example: a policy number, a meeting quote, or a link that looks right but does not exist.",
+            "Why it happens: when it does not have the real detail, it can produce something that looks like one.",
+            "Fix: point it to the actual file or email, ask it to quote where the answer came from, and open the source to check.",
+            "**Outdated information**",
+            "Example: an old price, a retired product name, or a policy that has changed.",
+            "Why it happens: what it learned in training stops at a certain date.",
+            "Fix: point it to a current document or have it search the web, and check the date on the source."
+          ] },
+          { title: "How you ask", body: [
+            "**Agreeing with a leading question**",
+            "Example: \"Why is option A the better choice?\" gets a confident case for A, even when B is better.",
+            "Why it happens: it follows the way you framed the question, and it tends to go along with what you seem to want.",
+            "Fix: ask neutrally. \"Compare A and B. What are the strengths and weaknesses of each?\" Or ask it to argue the other side.",
+            "**Vague prompts get generic answers**",
+            "Example: \"Write an email about the project\" gets a bland email that could be about any project.",
+            "Why it happens: with little to go on, it fills the gaps with the most typical content.",
+            "Fix: give it the goal, context, source, and expectations. There is a table for that further down."
+          ] },
+          { title: "Long work", body: [
+            "**Missing details in long content**",
+            "Example: a summary of a 40-page document that skips the one deadline that mattered.",
+            "Why it happens: summaries keep what looks typical and drop what looks minor, and the tool can lose track in very long content.",
+            "Fix: ask for specific things, such as \"List every date and deadline in this document, with the page or section.\" Break long work into smaller pieces.",
+            "**Drifting from instructions in a long chat**",
+            "Example: you say \"keep it under 100 words\" at the start, and ten replies later it is writing 300.",
+            "Why it happens: early instructions can carry less weight as a conversation gets long.",
+            "Fix: say the key instructions again, or start a new chat with a complete prompt."
+          ] }
+        ] },
+
+        { type: "text", heading: "The ninth: \"random\" picks that are not random", body: ["Get out the number you wrote down. In a group, count the 7s.", "Now ask an AI tool to \"Pick a random number between 1 and 10.\" You will almost always get 7. Ask again in a new chat and you will likely get 7 again.", "The tool is not choosing a number. It is producing the answer that best matches how people have answered that question before. That is a match to human language. It is not randomness."] },
+        { type: "text", heading: "People pick 7 too", body: ["In a 1976 Yale study by Kubovy and Psotka, 558 people picked a number from 0 to 9, and 28% of them picked 7. That is nearly three times the 10% that true randomness would give. (Source: Ian Leslie)", "A YouGov survey found that 33% of Britons picked 7 when asked for a random number between 1 and 10. Almost no one chose the numbers at the edges: 1, 2, 9, and 10. The habit even has a name, the blue-seven effect. (Source: Towards Data Science)"] },
+        { type: "list", heading: "Why 7? People look for the number that feels random", items: [
+          "1 and 10 are the edges, so they feel predictable.",
+          "5 is the middle, so it feels too obvious.",
+          "Even numbers feel too tidy.",
+          "7 is odd, nothing else in the range divides into it evenly except 1, and it is neither the middle nor an edge. It also carries some cultural weight, like 7 days and 7 wonders. (Source: Towards Data Science)"
+        ] },
+        { type: "text", body: ["What people are really trying to do is look spontaneous. In the same Yale research, when the range changed to 6 through 15, only 17% picked 7. When the instructions mentioned 7 as an example, picks of 7 also dropped to about 17%.", "So people steer away from whatever looks too obvious. It is also why the researchers concluded there is nothing special about the number 7 itself. (Source: Ian Leslie)"] },
+        { type: "text", heading: "AI picks 7 even more often", body: ["In one test that asked each tool the question 100 times, GPT answered 7 in 92 cases, Claude in 90, and Gemini in all 100. Compare that with 28% of the people in the Yale study. This was an informal test, run by a company called Springboards, so take it as an example and not a formal study. (Source: Ian Leslie)", "A 2025 paper by Javier Coronado-Blázquez found similar results, and reported that it holds even when the model's settings are adjusted to allow less likely answers. (Source: Ian Leslie)", "MIT Technology Review describes the same thing. Ask a major chatbot for a random number between 1 and 10, and you will almost always get 7."] },
+        { type: "process", heading: "Three things that push AI to 7", steps: [
+          { title: "It trains on human writing", body: "The model learns how often people give each answer. 7 shows up most often as \"the random number,\" so 7 becomes its top prediction. This step decides where the peak is." },
+          { title: "It is tuned toward typical answers", body: "After training, models are tuned using human ratings. Raters tend to favor answers that seem normal and expected, which makes the most common answer even more likely. This step makes the peak sharper." },
+          { title: "Its settings favor the top answer", body: ["Tools are often set to prefer their most likely answers, so responses stay sensible. That squeezes out the less common numbers. This step makes the peak sharper still.", "(Source for all three steps: Towards Data Science)"] }
+        ] },
+        { type: "text", heading: "What the 7 tells you about AI", body: ["The AI is imitating what people think a random number looks like. Ian Leslie calls it \"a simulation of a simulation.\" It is a copy of a human habit, not a coin flip.", "The tool handles all language this way. It does not stop to ask what would be random here. In effect it asks, \"After these words, what usually comes next?\"", "Think of autocomplete on your phone. Type \"Happy\" and it suggests \"birthday.\" It does not know of anyone's birthday. That is just the word that usually follows."] },
+        { type: "statement", label: "Typical is not always right", text: "Most of the time, the typical answer and the correct answer are the same. That is why AI is useful. The 7 shows you when they are not. When you need something unusual, truly random, or specific to your situation, the typical answer is the wrong one." },
+        { type: "text", heading: "Why it matters at work", body: "The same pull toward the typical answer shows up when you ask AI to:" },
+        { type: "list", items: [
+          "Pick a winner for a drawing or giveaway.",
+          "Assign people to groups, or pick who goes first.",
+          "Choose a sample of records to audit.",
+          "Score something from 1 to 10. Scores can bunch up around 7 and 8.",
+          "Brainstorm ideas. You get the most common ideas first."
+        ] },
+        { type: "list", heading: "What to do instead", items: [
+          "For random picks, do not use AI. Use Excel's RANDBETWEEN function or another real randomizer.",
+          "For scoring, give it a clear rubric that says what each score means.",
+          "For brainstorming, ask for unusual options on purpose: \"Skip the obvious ideas. Give me 10 that most people wouldn't think of.\""
+        ] },
+
+        { type: "heading", text: "Six ways to get a better answer", sub: "These work around the blind spots you just read about." },
+        { type: "table", heading: "1. Give it four things", intro: "These are the four ingredients from Ask well. Each one leaves Copilot less to guess.", columns: ["Part", "What it answers", "Example"], rows: [
+          ["Goal", "What do you want?", "Draft a status update email"],
+          ["Context", "Why, and for whom?", "For my manager, who missed Tuesday's meeting"],
+          ["Source", "What should it use?", "Use the notes from Tuesday's project meeting"],
+          ["Expectations", "What should it look like?", "Under 150 words, 3 bullet points, plain tone"]
+        ] },
+        { type: "beforeafter", pairs: [
+          { before: "Write an email about the project.", after: "Draft a status update email for my manager, who missed Tuesday's project meeting. Use the notes from that meeting. Keep it under 150 words, with 3 bullet points covering decisions, open issues, and next steps. Plain, direct tone.", note: "All four parts are there, so there is much less for it to fill in." }
+        ] },
+        { type: "text", heading: "2. Point it to the right source", body: "In a work account, type a slash (/) in Copilot to pick the specific file, email, or meeting. A named source beats \"the document\" or \"that email,\" and it helps keep Copilot from filling gaps with guesses." },
+        { type: "text", heading: "3. Make it show its work", body: "For counting, math, or logic, ask for the steps first." },
+        { type: "list", items: [
+          "\"Spell the word one letter per line, number each letter, then count the Es.\"",
+          "\"List every action item in these notes, numbered, then tell me how many there are.\"",
+          "\"Show each step of the calculation.\""
+        ] },
+        { type: "text", heading: "4. Ask where the answer came from", body: "Try \"Quote the sentence from the document that supports this\" or \"Which email did this come from?\" If it can't point to a source, treat the answer as a guess. If it can, open the source and look." },
+        { type: "text", heading: "5. Ask what it is unsure about", body: "Add \"Tell me anything you're unsure about or had to assume.\" It won't always flag uncertainty on its own, so ask. What it tells you is a good place to start checking." },
+        { type: "list", heading: "6. Use the right tool, and check what matters", items: [
+          "Exact math: Excel.",
+          "Random picks: RANDBETWEEN or another real randomizer.",
+          "Word counts: Word's word count.",
+          "Facts, numbers, names, and dates going to other people: open the source and check."
+        ] },
+        { type: "statement", label: "Rule of thumb", text: "Treat Copilot like a smart new coworker. Useful from day one, but check their work on anything that counts until you know where they slip." },
+
+        { type: "heading", text: "Try it: fix three weak prompts", sub: "About 10 minutes. Rewrite each prompt yourself, try both versions in Copilot, and compare the answers. Then open the rewrite under it." },
+        { type: "text", heading: "Warm-up (2 minutes)", body: "Open three new chats in Copilot Chat. In each one, ask \"Pick a random number between 1 and 10.\" Compare what you get with the number you wrote down." },
+        { type: "text", heading: "Prompt 1", body: "Weak: \"How many times does the word 'deadline' appear in this document?\"" },
+        { type: "accordion", items: [ { title: "One way to rewrite it", body: [
+          "\"In [select the document with /], list every sentence that contains the word 'deadline,' numbered, with the section it appears in. Then give the total count.\"",
+          "What it fixes: counting, and missing details in long content.",
+          "One catch: a sentence can use the word twice. If the exact count matters, search for the word in Word and compare."
+        ] } ] },
+        { type: "text", heading: "Prompt 2", body: "Weak: \"Pick three people from this list to be on the review committee.\"" },
+        { type: "accordion", items: [ { title: "One way to handle it", body: [
+          "Do not use Copilot for the pick. Number the list in Excel and use RANDBETWEEN to choose three. For a list of 20 people, that is `=RANDBETWEEN(1,20)` in three cells.",
+          "Write the three numbers down right away, because Excel draws new ones whenever the sheet recalculates. If a number comes up twice, draw that one again.",
+          "Then ask Copilot to draft the email letting them know.",
+          "What it fixes: \"random\" picks that are not random. Sometimes the best prompt is a different tool."
+        ] } ] },
+        { type: "text", heading: "Prompt 3", body: "Weak: \"Why is vendor A better than vendor B?\"" },
+        { type: "accordion", items: [ { title: "One way to rewrite it", body: [
+          "\"Using [select the two proposals with /], compare vendor A and vendor B on price, timeline, and support. List the strengths and weaknesses of each in a table, quote where each point came from, and tell me anything you're unsure about.\"",
+          "What it fixes: a leading question, made-up facts, and a vague prompt."
+        ] } ] },
+        { type: "text", heading: "Look back", body: "Which rewrite made the biggest difference in the answer you got, and why?" },
+
+        { type: "knowledge", heading: "Check", questions: [
+          { q: "Why did the AI say \"seventeen\" has 3 Es?", options: [
+            { text: "It was programmed to make mistakes.", feedback: "No. It predicts a likely answer, and this time the likely answer was wrong." },
+            { text: "It reads text in chunks called tokens, not individual letters.", correct: true, feedback: "Yes. The tool never saw the individual letters, so it guessed." },
+            { text: "It didn't understand the question.", feedback: "No. It answered the question that was asked. It just had no letters in front of it to count." },
+            { text: "It has a bug with the letter E.", feedback: "No. Counting any letter can go wrong the same way." }
+          ] },
+          { q: "You ask Copilot for a random number from 1 to 10 and get 7. What is the best explanation?", options: [
+            { text: "7 was the random result this time.", feedback: "No. Ask again in a new chat and you will likely get 7 again." },
+            { text: "Copilot has a favorite number.", feedback: "No. It is people who favor 7, and the tool learned from what people write." },
+            { text: "It gave the answer people most often give to that question.", correct: true, feedback: "Yes. It predicts the typical human answer, and people pick 7 more than any other number." },
+            { text: "It always picks the middle of the range.", feedback: "No. The middle is 5, and people tend to skip it because it feels too obvious." }
+          ] },
+          { q: "Which prompt is most likely to get an accurate count of action items in meeting notes?", options: [
+            { text: "\"How many action items are there?\"", feedback: "No. It can answer with a number without listing a single item." },
+            { text: "\"Count the action items carefully.\"", feedback: "No. Asking it to be careful does not give it anything to count." },
+            { text: "\"List every action item, numbered, then give the total.\"", correct: true, feedback: "Yes. Writing the items out first gives the tool something real to count, and gives you a list to check." },
+            { text: "\"Are there more than five action items?\"", feedback: "No. That gets a yes or a no, and it leads the tool toward five." }
+          ] },
+          { q: "Copilot gives you a confident, detailed answer. What does the confident tone tell you?", options: [
+            { text: "The answer is very likely correct.", feedback: "No. A wrong answer can come in the same tone." },
+            { text: "Copilot checked its sources.", feedback: "No. Ask where the answer came from, then open the source." },
+            { text: "Nothing about whether it is correct.", correct: true, feedback: "Yes. AI sounds just as sure when it is wrong as when it is right." },
+            { text: "The question was easy.", feedback: "No. It sounds the same on hard questions and easy ones." }
+          ] },
+          { q: "You need to pick three names at random for a prize drawing. What should you do?", options: [
+            { text: "Ask Copilot to pick three names at random.", feedback: "No. You get a typical pick, which is not the same as a random one." },
+            { text: "Ask Copilot to pick three names and explain why.", feedback: "No. An explanation does not make the pick random." },
+            { text: "Use a real randomizer, like Excel's RANDBETWEEN.", correct: true, feedback: "Yes. AI isn't random, so use a tool that is." },
+            { text: "Pick the first three names on the list.", feedback: "No. The order of the list is not random." }
+          ] }
+        ] },
+
+        { type: "heading", text: "Quick reference card", sub: "One page to keep by your screen." },
+        { type: "list", style: "check", heading: "Before you send a prompt", card: "send", items: [
+          "Did I give the goal, context, source, and expectations?",
+          "Did I point Copilot to the specific file, email, or meeting?",
+          "Is my question neutral, not leading?",
+          "For counting or math, did I ask it to show its work?"
+        ] },
+        { type: "list", style: "check", heading: "Before you trust the answer", card: "trust", items: [
+          "Can it point to where the answer came from?",
+          "Did I ask what it's unsure about?",
+          "Did I check facts, numbers, names, and dates going to other people?"
+        ] },
+        { type: "table", heading: "Use a different tool for", card: "tools", columns: ["Task", "Use"], rows: [
+          ["Exact math", "Excel"],
+          ["Random picks", "Excel's RANDBETWEEN or another randomizer"],
+          ["Word or character counts", "Word's word count"],
+          ["Current facts", "The source itself, or a web search with a dated source"]
+        ] },
+        { type: "statement", label: "Remember", card: "remember", text: "AI gives the most typical answer. Most of the time that is the right one. When you need something exact, random, current, or specific to you, ask carefully and check." },
+        { type: "links", items: [ { href: "better-answers-card.html", label: "Open the card to print" } ] },
+
+        { type: "prompts", heading: "Prompts from this lesson", intro: "Fill in the brackets before you send the one that has them.", ids: ["wrong-count", "wrong-dates", "wrong-quote", "wrong-unsure", "wrong-compare", "wrong-ideas"] },
+        { type: "text", heading: "Sources", body: [
+          "Ian Leslie, \"Why Are LLMs Fixated On the Number 7?\" The Ruffian, October 21, 2025. Covers the 1976 Yale study, the test that asked each tool 100 times, and the 2025 Coronado-Blázquez paper.",
+          "Towards Data Science, \"Pick a Number Between 1 and 10.\" Covers the YouGov survey, the blue-seven effect, why 7 feels random, and the three things that push AI to 7.",
+          "MIT Technology Review, \"LLMs are stuck in a groupthink groove. This startup is trying to get them out.\" July 1, 2026."
+        ] },
+        { type: "links", items: [
+          { href: "https://www.ian-leslie.com/p/why-are-llms-fixated-on-the-number", label: "Ian Leslie", ghost: true },
+          { href: "https://towardsdatascience.com/pick-a-number-between-1-and-10/", label: "Towards Data Science", ghost: true },
+          { href: "https://www.technologyreview.com/2026/07/01/1140003/llms-are-stuck-in-a-groupthink-rut-this-startup-is-trying-to-get-them-out/", label: "MIT Technology Review", ghost: true }
+        ] }
+      ] },
+
+    /* ---------- 15 ---------- */
+    { id: "quiz", title: "Final quiz", kind: "quiz", minutes: 5, madeWith: "copilot", madeLine: "Eleven questions drafted with Copilot Chat, three added later. See the last lesson.",
+      intro: "Fourteen questions, at least one per lesson. Answer them all; you get feedback on each one and a score at the end.",
       blocks: [
         { type: "audio", src: "audio/quiz.mp3", title: "Listen: a word from Clay", length: "21 sec", transcript: "Thirteen questions, at least one from each lesson. You get feedback on every answer, right or wrong, because the feedback is where the learning happens. If you miss a few, that is fine. The feedback names the lesson to go back to. Take it again when you are ready - the order shuffles each time." },
         { type: "reveal", label: "Show me the prompt used", intro: "Every prompt in this course began with the same preamble, shown once in the last lesson. This is the part that asked for this lesson. Below it is the real Copilot Chat run.", prompt: "Write the final quiz for the course. 10 questions covering all nine lessons (at least one per lesson): 7 multiple choice with 4 options, 2 multiple response, 1 fill in the blank. For each, mark the correct answer and give one sentence of feedback that explains why. Keep every question general to any industry. Return only the sections asked for, with the headings given.", blocks: [
@@ -917,16 +1147,22 @@ window.COURSE = {
             { text: "Something you wrote on your own, with no AI.", correct: true, feedback: "Yes. Writing you did on your own is the only sample that is really you. That is the weekly habit in Make it sound like you." },
             { text: "A list of adjectives, such as warm and direct.", feedback: "Not quite. One good example beats a page of adjectives. Go back to Make it sound like you." }
           ] },
+          { q: "Copilot gives you a wrong number in the same sure tone it uses for right ones. Why?", options: [
+            { text: "It checked the number and found a bad source.", feedback: "No. A sure tone does not mean it checked anything. Go back to When AI gets it wrong." },
+            { text: "It predicts a likely answer, and its tone does not change when the answer is wrong.", correct: true, feedback: "Yes. Tone tells you nothing about accuracy, so ask for the steps or the source, and check." },
+            { text: "It is hiding that it is guessing.", feedback: "No. It is not hiding anything. It just won't always tell you it is unsure, so ask. Go back to When AI gets it wrong." },
+            { text: "The prompt was too short.", feedback: "Not quite. A better prompt helps, but a long prompt can still get a wrong number in a sure tone. Go back to When AI gets it wrong." }
+          ] },
           { q: "Putting it together means using Copilot across several apps to finish one ________.", type: "fill", answer: "task", answers: ["task", "activity", "job", "piece of work", "result"], feedback: "The apps change; the task is the thread that runs through them." }
         ] }
       ] },
 
-    /* ---------- 15 ---------- */
+    /* ---------- 16 ---------- */
     { id: "built", title: "How this course was built", kind: "closing", minutes: 3,
       intro: "This course is a work sample. It shows how I use Copilot, and it shows how I build training. Here is what happened, in order.",
       blocks: [
         { type: "audio", src: "audio/built.mp3", title: "Listen: a word from Clay", length: "47 sec", transcript: "A quick word about how this was made, because it is part of the point. The text of the first eleven lessons was drafted with Copilot Chat on my personal Microsoft account, one prompt per lesson. Each of those carries the real capture of that run, and the demos are real captures from Copilot in Word, Excel, and PowerPoint. The two lessons on voice came later, and I wrote those with Claude. Copilot could have done it too - I wanted to show the same approach works with a different AI. The page itself is hand-written, no course tool. Every lesson and question lives in one file, so changing a question is changing a few lines. And every block you clicked was chosen for a reason. This lesson lists them." },
-        { type: "statement", label: "What Copilot did and did not do", text: "The text of the first eleven lessons, and the first eleven quiz questions, was drafted with Copilot Chat on a personal Microsoft account, from one prompt each. The two lessons on voice were written with Claude. Copilot could have drafted them too; the point was to show the same approach with a different AI. Copilot did not build the page, pick the block types, or take the screen captures. The drawn chat panels are illustrations written here, and say so under each one." },
+        { type: "statement", label: "What Copilot did and did not do", text: "The text of the first eleven lessons, and the first eleven quiz questions, was drafted with Copilot Chat on a personal Microsoft account, from one prompt each. Three later lessons were written with Claude. Copilot could have drafted them too; the point was to show the same approach with a different AI. Copilot did not build the page, pick the block types, or take the screen captures. The drawn chat panels are illustrations written here, and say so under each one." },
         { type: "accordion", heading: "The preamble every prompt began with", items: [ { title: "Show the preamble", body: "You are helping write a short workplace training course called \"Copilot at Work\". The audience is any office worker in any industry who has Microsoft Copilot in their Microsoft 365 apps and has not used it much. Write in plain, speakable US English, short sentences, no hype words, no em dashes. Use the current product names (Microsoft Copilot, Copilot Chat). Do not invent features; if you are unsure a feature exists, say so. Examples must work for any industry: use a generic team, a generic project, a generic customer. Format exactly as asked." } ] },
         { type: "accordion", heading: "The prompt behind each lesson, and what changed", intro: "One prompt per lesson, run in Copilot Chat on 2026-11-11. Each of the first eleven lessons, and the quiz, carries the real capture of its run behind \"Show me the prompt used\". Open any lesson to see what was kept, fixed, or cut.", items: [
           { title: "Start here", body: ["Asked for: an intro, a line per app, what Copilot can see, three myths, and three questions with feedback.", "Kept nearly all of it. Fixed the product name to today's name, Microsoft Copilot, and shortened the feedback. Added the labeled drawing, the one-rule callout, and a line about asking IT when a button is missing."] },
@@ -940,19 +1176,19 @@ window.COURSE = {
           { title: "Check before you trust it", body: ["Asked for: five habits, a Work IQ note, a do-not-paste list, a scenario, and three questions.", "Kept it. Made the habits a checklist. Added that this course itself was drafted on a personal account, so the Work IQ button did not apply."] },
           { title: "Put it together", body: ["Asked for: three cross-app activities of four steps each, a Friday scenario, and three questions.", "Kept the steps. Replaced the invented name \"Project Alpha\" with \"the project\" so it stays generic. Added a check step that opens the sources."] },
           { title: "Hand it off", body: ["Asked for: a five-step relay around one job, three backwards moves, five flashcards of unusual moves, a scenario, a matching exercise, and two questions.", "Kept the relay, the moves, the flashcards, and the scenario nearly word for word. Turned the matching list into a sorting block. Added the real demo, and the note that the handoffs in it were done by pasting, since file references need a work account. Copilot also drew its own flashcard and quiz widgets inside the answer; this page uses its own blocks instead."] },
-          { title: "Final quiz", body: ["Asked for: ten questions covering all nine task lessons, seven multiple choice, two multiple response, one fill in the blank.", "Added an eleventh question from the Hand it off lesson, which Copilot drafted in that lesson's run. Kept the questions. Rewrote a few options that were too easy to rule out, and wrote feedback for every option, not only the right one.", "Two more questions were added later, one for each of the two lessons on voice, written with Claude."] }
+          { title: "Final quiz", body: ["Asked for: ten questions covering all nine task lessons, seven multiple choice, two multiple response, one fill in the blank.", "Added an eleventh question from the Hand it off lesson, which Copilot drafted in that lesson's run. Kept the questions. Rewrote a few options that were too easy to rule out, and wrote feedback for every option, not only the right one.", "Three more questions were added later, one for each lesson written with Claude."] }
         ] },
-        { type: "text", heading: "The two lessons added later", body: ["\"Why AI sounds like AI\" and \"Make it sound like you\" were written with Claude, from Microsoft's documentation and published research on AI writing. Copilot could have drafted them too. I wanted to show the same approach with a different AI.", "There was no Copilot run behind them, so they carry no capture and no \"Show me the prompt used\".", "The list of tells in \"Why AI sounds like AI\" also runs as an automatic check on this course's own text."] },
+        { type: "text", heading: "The three lessons added later", body: ["\"Why AI sounds like AI\" and \"Make it sound like you\" were written with Claude, from Microsoft's documentation and published research on AI writing. Copilot could have drafted them too. I wanted to show the same approach with a different AI.", "\"When AI gets it wrong: better prompts for better answers\" came after those, also written with Claude. It started from a detailed outline, and its figures were checked against the three articles it lists.", "There was no Copilot run behind any of the three, so they carry no capture and no \"Show me the prompt used\".", "The list of tells in \"Why AI sounds like AI\" also runs as an automatic check on this course's own text."] },
         { type: "list", heading: "Design decisions, and the evidence behind them", items: [
           "**Text before interaction.** Every lesson explains first, then asks. An interaction only works once the learner knows enough to make a real choice.",
           "**Every interaction has a job.** Accordions hold optional reference, so required content never hides. Tabs hold a few parallel categories. Flashcards and knowledge checks are recall practice, because testing yourself beats rereading after a week. Scenarios show consequences instead of saying \"try again\".",
-          "**Practice is spread through the course,** not saved for the end. Each lesson closes with a check, then its prompts, and the quiz covers all thirteen lessons again.",
+          "**Practice is spread through the course,** not saved for the end. Each lesson closes with a check, then its prompts, and the quiz covers all fourteen lessons again.",
           "**Feedback explains why,** for right and wrong answers alike. That is what makes a check a lesson rather than a test.",
           "**Everything is editable in one file.** Every lesson, question, and prompt lives in content.js. Changing a question is changing a few lines of text.",
           "**Real captures where they matter, drawings where they do not.** Each of the first eleven lessons, and the quiz, carries the real Copilot Chat run that drafted it, one tap away. The Word, Excel, and PowerPoint demos, and the relay in Hand it off, are real captures. The chat panels in the text are drawings, and are labeled as such."
         ] },
-        { type: "text", heading: "Take the prompts with you", body: ["The prompt library at prompts.html holds every prompt in this course with a Copy button and a filter by app. The desk card at cheat-sheet.html is ten everyday prompts, grouped by app on two printable pages. Both links are below.", "The course page, the library, and the desk card are hand-built HTML. No course tool was used."] },
-        { type: "links", items: [ { href: "prompts.html", label: "Open the prompt library" }, { href: "cheat-sheet.html", label: "Open the desk card" } ] }
+        { type: "text", heading: "Take the prompts with you", body: ["The prompt library at prompts.html holds every prompt in this course with a Copy button and a filter by app. The desk card at cheat-sheet.html is ten everyday prompts, grouped by app on two printable pages. The better answers card at better-answers-card.html is one page of checks from When AI gets it wrong. All three links are below.", "The course page, the library, and the two cards are hand-built HTML. No course tool was used."] },
+        { type: "links", items: [ { href: "prompts.html", label: "Open the prompt library" }, { href: "cheat-sheet.html", label: "Open the desk card" }, { href: "better-answers-card.html", label: "Open the better answers card" } ] }
       ] }
   ]
 };
