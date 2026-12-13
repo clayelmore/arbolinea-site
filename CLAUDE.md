@@ -263,7 +263,7 @@ the wording, get the OK, push, and confirm the change is live on arbolinea.com.
   crop above the Recents list on any Office start screen. The drawn chat panels are labeled as drawings.
   Never add a Microsoft logo or icon.
   Narration: `audio/*.mp3` are in Clay's ElevenLabs voice, one per lesson intro and per demo step, each
-  generated only from a script Clay approved (`narration-scripts.md`, `narration-scripts-2.md`); the
+  generated only from a script Clay approved (`narration-scripts.md`, `narration-scripts-2.md`, `narration-scripts-4.md`); the
   exact text per clip is in `.ultron/copilot-course/audio-manifest.json`. Any new or changed clip needs
   his approval of the words first, and the transcript in `content.js` must match the audio.
   `words.html` (with `words-data.js`, `words-logic.js`, `words-app.js`) is "Your words", added
