@@ -92,6 +92,8 @@ the working context for maintaining it - read it fully before editing.
   timber #D2A878/#A97F4F. Ice marks software, timber marks the workshop.
   Fonts: Space Grotesk (headings), Public Sans (body), Spline Sans Mono (labels/pills).
   Cards 16px radius, hairline border, 3px hover lift. Wordmark is lowercase "arbolinea".
+- No small label above each home page section heading, no 01-05 numbers in How we work, and no
+  summary chips in About: removed 2026-12-24 because they only repeated the text.
 - The page structure came from a Claude Design redesign (September 2026): Hero, Apps,
   Workshop, How we work, Doctrine, About, Contact. Services is parked (see Parked).
   Nav: Apps, Workshop, How we work, About.
@@ -111,7 +113,7 @@ the working context for maintaining it - read it fully before editing.
 ## Parked (in HTML comments, restore only when Clay says ready)
 
 - Real photos in the Workshop cards - the 3D models stand in until photos exist. The
-  cajon is designed but not yet cut; update its card (and "How we work" 03 and the
+  cajon is designed but not yet cut; update its card (and "AI helps with the design too" in How we work, and the
   Workshop intro) when it is built. The Elmore Buck Saw is built.
 - No marketing campaign for the saw yet; do not claim one.
 - Skills library link (nav and page) - `skills/index.html` stays a noindex stub.
