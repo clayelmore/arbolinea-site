@@ -237,6 +237,7 @@ function setupCard() {
         h('h3', {}, way.title),
         way.note ? h('p', { class: 'hint' }, way.note) : null,
         h('ol', {}, way.steps.map((s) => h('li', {}, s.text, refs(s.refs)))),
+        way.other ? h('p', {}, way.other.text, refs(way.other.refs)) : null, // for people whose screen differs
         skillButton(way)]))));
 }
 

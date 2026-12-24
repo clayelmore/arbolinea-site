@@ -40,26 +40,25 @@ window.WORDS = {
   tools: [
     { id: "claude", name: "Claude", ways: [
       { title: "The quick way, one setting", steps: [
-        { text: "Click your initials in the lower left corner, then select Settings.", refs: ["claude-prefs"] },
+        { text: "On a computer, click your initials in the lower left corner, then select Settings.", refs: ["claude-prefs"] },
         { text: "Select Your Claude. In the older layout, select Account.", refs: ["claude-prefs"] },
-        { text: "Under Instructions, paste your words. They apply to all your chats.", refs: ["claude-prefs"] }
+        { text: "Under Instructions, paste your words. In the older layout, the box is called Instructions for Claude. Your words apply to all your chats.", refs: ["claude-prefs"] }
       ] },
-      { title: "The full way, a voice skill", download: "skill", note: "On Team and Enterprise plans, your owner's settings decide whether you can add skills.", steps: [
-        { text: "Open Settings, then Capabilities. Turn on Code execution and file creation. In the updated layout, it is called Create and edit files.", refs: ["claude-skills"] },
+      { title: "The full way, a voice skill", download: "skill", note: "Do this on a computer. On Team and Enterprise plans, skip step 1. Your owner's settings decide whether you can add skills.", steps: [
+        { text: "Open Settings, then Capabilities. Make sure Code execution and file creation is on. In the updated layout, it is called Create and edit files.", refs: ["claude-skills"] },
         { text: "Download your words as a skill file below. Put the SKILL.md file in a folder named my-voice, and zip the folder.", refs: ["claude-skills"] },
-        { text: "Go to Customize, then Skills. Click the plus button, then Create skill, then Upload a skill, and upload your ZIP file.", refs: ["claude-skills"] }
-      ] }
+        { text: "Click Plugins in the sidebar, or go to claude.ai/plugins. Click Add, then Upload plugin (or Upload skill, if you see it), and choose your ZIP file. Then make sure the skill is turned on.", refs: ["claude-skills", "claude-docs"] }
+      ], other: { text: "If your sidebar says Customize, step 3 is different. Go to Customize, then Skills. Click the plus button, then Create skill, then Upload a skill, and choose your ZIP file.", refs: ["claude-skills"] } }
     ] },
     { id: "chatgpt", name: "ChatGPT", ways: [
       { title: "The quick way, one setting", steps: [
-        { text: "Open Settings, then Personalization. In the phone app, choose Customize ChatGPT.", refs: ["chatgpt-ci"] },
-        { text: "Make sure Enable customization is on.", refs: ["chatgpt-ci"] },
-        { text: "Paste your words into the Custom Instructions field. On the Free and Go plans, the limit is 1,500 characters.", refs: ["chatgpt-ci"] }
-      ] },
+        { text: "On a computer, open Settings, then Personalization. Under Custom instructions, select ChatGPT. If asked, select Enable custom instructions.", refs: ["chatgpt-ci"] },
+        { text: "Paste your words into ChatGPT instructions, then select Save. On the Free and Go plans, the limit is 1,500 characters.", refs: ["chatgpt-ci"] }
+      ], other: { text: "In the phone app, open Settings, then Customize ChatGPT. Make sure Enable customization is on, and paste your words into the Custom Instructions field. The same limit applies.", refs: ["chatgpt-ci"] } },
       { title: "The full way, a project for your writing", steps: [
-        { text: "Hover over Projects in the sidebar and select the plus icon for New project. Name it and select Create project.", refs: ["chatgpt-projects"] },
-        { text: "Open the project. Select the more options menu in the upper-right corner, then Project settings.", refs: ["chatgpt-projects"] },
-        { text: "Paste your words into the Instructions field. They apply only to chats in that project, and they override your custom instructions.", refs: ["chatgpt-projects"] }
+        { text: "On the web, hover over Projects in the sidebar and select the plus icon for New project. Name it and select Create project.", refs: ["chatgpt-projects"] },
+        { text: "Open the project. Select the more options menu (the three dots) in the upper-right corner, then Project settings.", refs: ["chatgpt-projects"] },
+        { text: "Paste your words into the Instructions field, and select Save if you see it. Your words apply only to chats in that project, and they override your custom instructions.", refs: ["chatgpt-projects"] }
       ] }
     ] },
     { id: "copilot", name: "Copilot", ways: [
@@ -71,7 +70,7 @@ window.WORDS = {
       { title: "The full way, a voice skill", note: "Skills need Microsoft Copilot (Premium). They are not in Copilot Chat (Basic).", steps: [
         { text: "In Copilot Chat, describe the skill you want. Ask: \"Make a skill called my-voice. Use it whenever I ask you to write or rewrite something for me. Follow the voice and taste list below, and before you finish, check the draft against it.\" Paste your voice list and your words below it.", refs: ["copilot-skills"] },
         { text: "In the skill builder, review the name, description, and instructions. Fix anything vague.", refs: ["copilot-skills"] },
-        { text: "Save the skill. Copilot can use it on its own when it fits. You can turn that off in Agents & Skills.", refs: ["copilot-skills"] }
+        { text: "Save the skill. Copilot can use it on its own when it fits. To turn that off, open Plugins (or Agents & Skills, if you see that name), select the skill, and turn off automatic use.", refs: ["copilot-skills", "copilot-plugins"] }
       ] }
     ] }
   ],
@@ -84,12 +83,14 @@ window.WORDS = {
     { id: "kobak", label: "Kobak and others", title: "Kobak et al., \"Delving into LLM-assisted writing in biomedical publications through excess vocabulary,\" Science Advances, 2025", url: "https://www.science.org/doi/10.1126/sciadv.adt3813",
       data: { label: "Full word list", url: "https://github.com/berenslab/llm-excess-vocab/blob/main/results/excess_words.csv" } },
     { id: "plain", label: "Plain language guidelines", title: "Federal Plain Language Guidelines, \"Use simple words and phrases\" (archived copy, December 2024)", url: "https://web.archive.org/web/20241217004940/https://www.plainlanguage.gov/guidelines/words/use-simple-words-phrases/" },
-    { id: "claude-prefs", label: "Claude help", title: "Understanding Claude's personalization features", url: "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features" },
+    { id: "claude-prefs", label: "Claude help", title: "Use Claude's personalization features", url: "https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features" },
     { id: "claude-skills", label: "Claude help", title: "Use skills in Claude", url: "https://support.claude.com/en/articles/12512180-use-skills-in-claude" },
+    { id: "claude-docs", label: "Claude docs", title: "Create custom skills", url: "https://claude.com/docs/skills/how-to" },
     { id: "chatgpt-ci", label: "OpenAI help", title: "ChatGPT Custom Instructions", url: "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions" },
     { id: "chatgpt-projects", label: "OpenAI help", title: "Projects in ChatGPT", url: "https://help.openai.com/en/articles/10169521-projects-in-chatgpt" },
     { id: "copilot-ci", label: "Microsoft Support", title: "Customize how Microsoft Copilot responds to you", url: "https://support.microsoft.com/en-us/microsoft-365-copilot/customize-how-microsoft-365-copilot-responds-to-you" },
-    { id: "copilot-skills", label: "Microsoft Support", title: "Create and edit skills with Copilot", url: "https://support.microsoft.com/en-us/microsoft-365-copilot/create-edit-skills-copilot" }
+    { id: "copilot-skills", label: "Microsoft Support", title: "Create and edit skills with Copilot", url: "https://support.microsoft.com/en-us/microsoft-365-copilot/create-edit-skills-copilot" },
+    { id: "copilot-plugins", label: "Microsoft Learn", title: "Understand Agents in Microsoft Copilot", url: "https://learn.microsoft.com/en-us/copilot/manage/copilot-agent-store" }
   ],
   text: {
     intro: "You can tell a band by the way it plays. People should be able to tell you by the way you write. Pick the words you really use in place of the words AI reaches for, and add the habits that are yours. You get a short list to give your AI, so its drafts start out sounding like you.",
