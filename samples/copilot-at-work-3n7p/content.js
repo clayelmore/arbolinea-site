@@ -774,8 +774,8 @@ window.COURSE = {
         { type: "statement", label: "Example voice list", text: "**My voice:** Plain words, short sentences, short paragraphs. Warm but direct. Start with the point, not \"I hope this finds you well.\" End with the next step and who owns it. No exclamation points at work. Never \"leverage,\" \"synergy,\" or \"circle back.\"\n**My taste:** One idea per paragraph. A list only when there are three or more items. Cut anything that repeats. When in doubt, shorter." },
         { type: "accordion", heading: "Let it remember", items: [
           { title: "Tell it once", body: "Say \"Remember that I sign off with 'Thanks,' and my first name.\" Copilot answers **Memory updated** and keeps it." },
-          { title: "See what it remembers", body: "Open **Chat settings**, then **Personalization**, then **Saved memories**, then **Manage saved memories**. Delete anything that is wrong or that you would rather it forgot." },
-          { title: "It may learn from your sent mail", body: "If your organization allows it, Copilot can learn your style from emails you have sent, so drafts sound more like you. You can turn this off in the same Personalization settings." },
+          { title: "See what it remembers", body: "Open **Chat settings**, then **Personalization**, then **Saved memories**, then **Manage saved memories**. Delete anything that is wrong or that you would rather it forgot. That list shows only saved memories. To see the rest, ask Copilot, \"What do you know about me?\"" },
+          { title: "It may learn from your sent mail", body: "If your organization allows it, Copilot can learn your style from emails you have sent, so drafts sound more like you. To turn that off, open **Personalization** and switch off **Chat history**. It may be called **Chat history & work insights**. That also stops Copilot from learning from your past chats." },
           { title: "Where it follows you", body: "Microsoft says memory reaches Copilot in Word, Outlook, PowerPoint, Excel, and Teams, and it is still rolling out across apps." }
         ] },
         { type: "list", heading: "Taste is yours: four moves", items: [
@@ -810,8 +810,13 @@ window.COURSE = {
             "Try: \"Make a skill called my-voice. Use it whenever I ask you to write or rewrite something for me. Follow the voice and taste list below, and before you finish, check the draft against it.\"",
             "Skills use an open format that some other AI tools also read, so a voice skill can move with you."
           ] },
-          { title: "A voice agent", body: "Open **Agents & Skills**, then **New agent**. Put your voice and taste list in **Instructions** and add a handful of your own emails and documents under **Knowledge** as examples. Microsoft publishes a playbook for this exact idea, built for an executive's voice. Uploading files needs a Microsoft 365 Copilot license." },
-          { title: "A notebook with its own rules", body: "For one project, a Copilot Notebook can keep its own instructions. Open the notebook, choose **More options (...)**, then **Instructions**." }
+          { title: "A voice agent", body: [
+            "Do this on a computer, in the Microsoft Copilot app or at microsoft365.com/chat. Open **Plugins** on the left, then the **Chat** tab, then **New agent**. If you do not see Plugins, look for **New agent** on the left, or under **Agents** or **Agents & Skills**. Then choose **Skip to configure**.",
+            "Give the agent a name and a short description. Put your voice and taste list in **Instructions**. Under **Knowledge**, upload a few documents you wrote yourself. To use emails, paste some good ones into a Word document and upload that. The **My emails** option adds your whole mailbox.",
+            "Select **Create** to finish. Only you can use the agent until you share it. Anyone you share it with can get answers from the files you uploaded, so leave out anything private.",
+            "Uploading files needs Microsoft Copilot (Premium), or an organization that pays for Copilot by usage. Microsoft publishes a playbook for this exact idea, built for an executive's voice. Its menu steps are from December 2025, so use the ones here."
+          ] },
+          { title: "A notebook or workspace with its own rules", body: "For one project, a Copilot Notebook can keep its own instructions. Microsoft now calls these Copilot Workspaces, so you may see either name. In the Copilot app, open it, choose **More options (...)**, then **Instructions**." }
         ] },
         { type: "statement", label: "Your voice, not someone else's", text: "Copilot can copy anyone's style from their writing. Use it for your own words, or with the person's say-so, such as drafting for your manager when that is part of your job." },
         { type: "knowledge", heading: "Check", questions: [
@@ -829,16 +834,21 @@ window.COURSE = {
           ] }
         ] },
         { type: "prompts", heading: "Prompts from this lesson", ids: ["voice-describe", "voice-correct", "voice-interview", "voice-remember", "voice-example", "voice-tuneup", "voice-skill"] },
-        { type: "heading", text: "Sources", sub: "Microsoft's support and Learn pages, read 2026-11-20." },
+        { type: "heading", text: "Sources", sub: "Microsoft's own pages, read 2026-12-25." },
         { type: "links", items: [
           { href: "https://support.microsoft.com/en-us/microsoft-365-copilot/customize-how-microsoft-365-copilot-responds-to-you", label: "Custom instructions", ghost: true },
           { href: "https://support.microsoft.com/en-us/microsoft-365-copilot/manage-copilot-memory-in-microsoft-365-copilot", label: "Memory", ghost: true },
+          { href: "https://support.microsoft.com/en-us/microsoft-365-copilot/personalize-what-microsoft-365-copilot-remembers", label: "What Copilot remembers", ghost: true },
           { href: "https://support.microsoft.com/en-us/outlook/copilot-outlook/ask-copilot-to-make-email-drafts-sound-like-you", label: "Outlook Draft Instructions", ghost: true },
           { href: "https://support.microsoft.com/en-us/microsoft-365-copilot/create-edit-skills-copilot", label: "Skills", ghost: true },
           { href: "https://learn.microsoft.com/en-us/plugins/build-copilot-chat-skills", label: "Building skills", ghost: true },
           { href: "https://learn.microsoft.com/en-us/plugins/agent-builder-build-agents", label: "Agent Builder", ghost: true },
+          { href: "https://learn.microsoft.com/en-us/copilot/manage/copilot-agent-store", label: "Plugins and agents", ghost: true },
+          { href: "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge", label: "Agent knowledge", ghost: true },
+          { href: "https://learn.microsoft.com/en-us/plugins/prerequisites", label: "Agent licenses", ghost: true },
           { href: "https://adoption.microsoft.com/files/modern-communications/ExecutiveVoiceAgentPlaybook.pdf", label: "Executive Voice Agent Playbook", ghost: true },
-          { href: "https://support.microsoft.com/en-us/microsoft-365-copilot/provide-custom-instructions-for-your-microsoft-365-copilot-notebook", label: "Notebook instructions", ghost: true }
+          { href: "https://support.microsoft.com/en-us/microsoft-365-copilot/provide-custom-instructions-for-your-microsoft-365-copilot-notebook", label: "Notebook instructions", ghost: true },
+          { href: "https://support.microsoft.com/en-us/microsoft-365-copilot/copilot-notebooks-to-copilot-workspaces", label: "Copilot Workspaces", ghost: true }
         ] }
       ] },
 
